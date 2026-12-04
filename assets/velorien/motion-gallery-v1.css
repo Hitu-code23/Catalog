@@ -1,0 +1,56 @@
+/* Selected work */
+.v-showcase{background:#f0eae3;color:#211c23;padding:clamp(52px,7.5vw,130px) clamp(18px,5vw,100px);position:relative}
+.v-showcase-inner{max-width:1560px;margin:auto}
+.v-work-head{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-bottom:clamp(24px,3.2vw,48px)}
+.v-work-head h2{font:500 clamp(44px,6.6vw,108px)/.99 Kanit,system-ui,sans-serif;letter-spacing:-.064em;color:inherit;margin:0}
+.v-work-head a{flex:none;display:inline-flex;align-items:center;gap:13px;padding-block:8px;border-bottom:1px solid #706370;font:500 15px/1.3 inherit;color:inherit;text-decoration:none}
+.v-work-head a::after{content:"↗";font:1.05em system-ui}
+.v-project-grid{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:clamp(12px,1.6vw,28px)}
+.v-project{min-width:0;display:block;color:inherit;text-decoration:none}
+.v-project:focus-visible,.v-work-head a:focus-visible{outline:3px solid #794d9d;outline-offset:5px}
+.v-project-art{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;aspect-ratio:1.28;border-radius:3px}
+.v-project-art svg{position:absolute;inset:0;display:block;height:100%;width:100%;transform:translate(var(--v-dx,0px),var(--v-dy,0px)) scale(1.02);transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.v-project--motor .v-project-art{background:radial-gradient(ellipse at 48% 40%,#8e7b92 0%,#64566e 35%,#342f45 74%,#272539)}
+.v-project--rotor .v-project-art{background:radial-gradient(ellipse at 64% 32%,#669383,#416c61 57%,#274d49)}
+.v-project--silk .v-project-art{background:radial-gradient(ellipse at 38% 25%,#edd0c0,#d7ab9c 50%,#ad7982)}
+.v-project--motor .v-project-art{aspect-ratio:auto;height:100%}
+.v-project{display:grid;grid-template-rows:1fr auto}
+.v-project-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 0 0}
+.v-project-caption strong{font:500 clamp(20px,2.1vw,35px)/1.1 Kanit,system-ui,sans-serif;letter-spacing:-.035em;display:block}
+.v-project-caption small{display:block;font-size:14px;line-height:1.45;color:#655b60;margin-top:4px}
+.v-project-caption::after{content:"↗";flex:none;color:#594d53;line-height:1.2;font-size:20px;transition:transform .25s}
+.v-project:hover .v-project-caption::after{transform:translate(3px,-3px)}
+.v-project-art .rotor{animation:v-rotate 32s linear infinite}
+.v-project-art .rim-roll{animation:v-rotate 7s linear infinite}
+.v-project-art .roadlight{animation:v-road 2s ease-in-out infinite}
+.v-project-art .car-float{animation:v-engine 3.3s ease-in-out infinite alternate}
+.v-project-art .silk-shift{transform-origin:50% 50%;animation:v-drape 7s ease-in-out infinite alternate}
+@keyframes v-rotate{to{transform:rotate(360deg)}}
+@keyframes v-road{0%{transform:translateX(36px);opacity:0}35%{opacity:.9}100%{transform:translateX(-42px);opacity:0}}
+@keyframes v-engine{to{transform:translate(2px,-2px)}}
+@keyframes v-drape{from{transform:translate(-5px,4px) rotate(-5deg) scale(.96,1.03)}to{transform:translate(4px,-6px) rotate(5deg) scale(1.03,.92)}}
+[dir=rtl] .v-work-head h2,[dir=rtl] .v-project-caption strong{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:0;line-height:1.45}
+@media(max-width:720px){
+ .v-work-head{align-items:center;gap:12px}.v-work-head a{font-size:12px;gap:5px}.v-work-head h2{font-size:clamp(35px,7.8vw,49px)}
+ .v-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.v-project--motor{grid-column:1/-1}
+ .v-project--motor .v-project-art{aspect-ratio:1.8;height:auto}.v-project--motor .v-project-art svg{width:86%;left:7%}
+ .v-project-caption{padding-top:10px}.v-project-caption strong{font-size:clamp(18px,4.1vw,23px)}.v-project-caption small{font-size:12px}.v-project-caption::after{display:none}
+}
+/* Original Velorien lettering, scaled to the footer. */
+footer.v-signoff{position:relative;overflow:clip;isolation:isolate;background:#16121c;color:#eee8f4;padding:0;border-top:1px solid #372f3f}
+footer.v-signoff>.footer-inner,footer.v-signoff>.foot-in{padding-block:clamp(23px,3.6vw,56px);border-bottom:1px solid #43374d;position:relative;z-index:1}
+.v-signature{direction:ltr;display:block;position:relative;isolation:isolate;padding:clamp(40px,6.6vw,110px) clamp(20px,4.6vw,108px) clamp(46px,7.5vw,130px);background:radial-gradient(ellipse at 66% 95%,#412b50 0%,#231a2b 46%,#16121c 82%);overflow:hidden}
+.v-signature svg{display:block;width:100%;height:auto;position:relative;overflow:visible;filter:drop-shadow(0 7px 9px #0d081177)}
+.v-signature .v-light{animation:v-light 6.5s ease-in-out infinite alternate}
+.v-signature .v-core{transform-origin:340px 50px;animation:v-pulse 3.8s ease-in-out infinite alternate}
+.v-signature .v-beam{transform:translateX(var(--v-beam-x,0px));transition:transform .35s ease-out}
+@keyframes v-light{from{transform:translateX(-220px)}to{transform:translateX(820px)}}
+@keyframes v-pulse{from{opacity:.7;transform:scale(.86)}to{opacity:1;transform:scale(1.12)}}
+.v-rest *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.v-showcase *,.v-signature *{animation:none!important;transition:none!important}.v-project-art svg,.v-signature .v-beam{transform:none!important}}
+.v-work-head a::after,.v-project-caption::after{content:"";display:inline-block;width:.67em;height:.67em;background:linear-gradient(to top right,transparent 45%,currentColor 47% 55%,transparent 57%);border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+footer.v-signoff>.footer-inner,footer.v-signoff>.foot-in{border-bottom:0;border-top:1px solid #43374d}
+@media(max-width:720px){
+ .v-project-caption::after{display:none}
+ footer.v-signoff>.footer-inner,footer.v-signoff>.foot-in{padding-bottom:calc(95px + env(safe-area-inset-bottom,0px));padding-inline-end:42px}
+}
