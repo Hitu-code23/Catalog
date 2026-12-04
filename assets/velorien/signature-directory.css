@@ -1,0 +1,13 @@
+.v-signature{background:radial-gradient(ellipse at var(--glow,48%) 90%,#302438 0,#19151e 47%,#100f13 86%)}.brand-turn{animation:brand-spin 16s linear infinite}.v-rest .brand-turn{animation-play-state:paused}@keyframes brand-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.brand-turn{animation:none}}
+.v-directory{max-width:1480px;margin:auto;padding:clamp(34px,5vw,76px) clamp(20px,5vw,84px) 100px;color:#ede8f0;font:400 15px/1.45 Kanit,system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+.v-directory-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1fr;gap:clamp(18px,3vw,45px);align-items:start}
+.v-directory .v-foot-brand{display:block;width:min(130px,100%);color:#fff}
+.v-directory .v-foot-brand svg{display:block;width:100%;height:auto}
+.v-directory .v-foot-group{display:grid;gap:0;align-content:start}
+.v-directory h2{font-family:inherit;font-size:16px;font-weight:600;line-height:1.35;color:#e1c6f0;margin:0 0 10px;letter-spacing:normal}
+.v-directory .v-foot-group a{display:block;width:fit-content;padding:4px 0;font:inherit;color:#c7bfcd;text-decoration:none;letter-spacing:normal;text-transform:none}
+.v-directory .v-foot-group a:hover,.v-directory a:focus-visible{color:white;text-decoration:underline;text-underline-offset:4px}
+.v-foot-meta{margin:30px 0 0;border-top:1px solid #46394c;padding:18px 0 0;font-size:13px;color:#bcb2c3}
+[dir=rtl] .v-directory{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+@media(max-width:850px){.v-directory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.v-foot-brand{grid-column:1/-1}}
+@media(max-width:660px){.v-directory{padding-bottom:105px;padding-inline-end:66px}.v-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}.v-directory .v-foot-group a{padding-block:6px}.v-foot-meta{margin-top:24px}}
