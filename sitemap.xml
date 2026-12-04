@@ -1,35 +1,84 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://velorienstudiocreative.com/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://velorienstudiocreative.com/" />
-    <xhtml:link rel="alternate" hreflang="en-us" href="https://velorienstudiocreative.com/us/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://velorienstudiocreative.com/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://velorienstudiocreative.com/" />
   </url>
   <url>
-    <loc>https://velorienstudiocreative.com/ar/</loc>
-    <lastmod>2026-10-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://velorienstudiocreative.com/" />
-    <xhtml:link rel="alternate" hreflang="en-us" href="https://velorienstudiocreative.com/us/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://velorienstudiocreative.com/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://velorienstudiocreative.com/" />
-  </url>
-  <url>
-    <loc>https://velorienstudiocreative.com/us/</loc>
-    <lastmod>2026-11-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://velorienstudiocreative.com/" />
-    <xhtml:link rel="alternate" hreflang="en-us" href="https://velorienstudiocreative.com/us/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://velorienstudiocreative.com/ar/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://velorienstudiocreative.com/" />
-  </url>
-  <url>
-    <loc>https://velorienstudiocreative.com/web-design-dubai/</loc>
-    <lastmod>2026-10-28</lastmod>
+    <loc>https://velorienstudiocreative.com/ai-automation/</loc>
   </url>
   <url>
     <loc>https://velorienstudiocreative.com/ai-chat-assistant/</loc>
-    <lastmod>2026-10-28</lastmod>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ai-creative-content/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/contact/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/faqs/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/services/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/smart-tools/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/website-packages/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/ar/work/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/contact/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/smart-tools/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/studio/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/ai-automation/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/ai-creative-content/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/contact/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/smart-tools/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/studio/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/website-care/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/website-packages/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/us/work/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/web-design-dubai/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/website-care/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/website-packages/</loc>
+  </url>
+  <url>
+    <loc>https://velorienstudiocreative.com/work/</loc>
   </url>
 </urlset>

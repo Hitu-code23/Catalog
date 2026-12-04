@@ -1,0 +1,64 @@
+
+/* One category navigation for all five Velorien pages. */
+.vn { color:#f5f0fa; position:relative; margin-inline-start:auto; }
+.vn summary { list-style:none; cursor:pointer; }
+.vn summary::-webkit-details-marker { display:none; }
+.vn-root > summary, .vn-group > summary, .vn-bar > a {
+  display:flex; align-items:center; gap:7px; min-height:42px; padding:5px 10px;
+  border-radius:6px; font:500 13px/1.3 Kanit,system-ui,sans-serif; color:inherit; text-decoration:none;
+}
+.vn-root > summary::after,.vn-group > summary::after {
+  content:""; display:block; width:6px; height:6px; flex:none; border-block-end:1px solid; border-inline-end:1px solid;
+  transform:rotate(45deg); margin-top:-3px;
+}
+[dir=rtl] .vn summary::after { transform:rotate(-45deg); }
+.vn-group[open] > summary,.vn summary:hover,.vn-bar > a:hover { color:#d7bfff; background:#29232e; }
+.vn details > summary:focus-visible,.vn a:focus-visible { outline:2px solid #cab1ff; outline-offset:2px; }
+.vn .vn-root > summary { display:none; }
+.vn-bar { display:flex; align-items:center; gap:4px; }
+.vn-group { position:relative; }
+.vn-links {
+  position:absolute; z-index:5; top:calc(100% + 3px); inset-inline-start:0;
+  min-width:204px; padding:7px; border:1px solid #56465f; border-radius:11px;
+  box-shadow:0 14px 42px #05040866; background:#201b25;
+}
+.vn-links a { display:block; padding:10px 12px; font:400 14px/1.3 Kanit,system-ui,sans-serif; border-radius:6px; text-decoration:none; color:#f3edf7; }
+.vn-links a:hover,.vn-links a[aria-current=page] { color:#fff; background:#44334f; }
+[dir=rtl] .vn :is(summary,a) { font-family:'IBM Plex Sans Arabic',sans-serif; letter-spacing:0; }
+:is(.top-in,.nav-inner) .vn { margin-inline-end:14px; }
+.shell > header.nav { transform:none; }
+#top > .hero-nav,header .nav-burger { display:none; }
+html { scroll-padding-top:78px; }
+@media(max-width:960px) {
+  .vn .vn-root > summary { display:flex; gap:9px; border:1px solid #51445e; border-radius:7px; padding:5px 12px; }
+  .vn-root[open] > summary { color:#dfcaff; }
+  .vn-bar {
+    position:fixed; z-index:9; inset-inline:12px; top:calc(100% + 1px);
+    display:block; padding:10px; max-height:calc(100dvh - 82px); overflow:auto;
+    color:#f3eff5; background:#1b171f; border:1px solid #524459; border-radius:12px;
+    box-shadow:0 18px 50px #05040880;
+  }
+  .vn { position:static; }
+  /* The site header is the panel's containing block even without backdrop-filter support. */
+  .shell > header.nav,body > header.top { transform:translateZ(0); }
+  .vn-group > summary,.vn-bar > a { min-height:44px; justify-content:space-between; }
+  .vn-links { position:static; min-width:0; background:#29232e; border:0; box-shadow:none; }
+  .vn-links a { padding:10px 15px; }
+  :is(.top-in,.nav-inner) .vn { margin-inline-end:0; }
+  .top-in, .nav-inner { gap:10px; }
+}
+@media(max-width:680px) {
+  .shell > header.nav { display:block; transform:translateZ(0); }
+  .nav-inner .brand { margin-inline-end:auto; } .nav-inner .nav-cta { margin:0; }
+  .top-in .brand { margin-inline-end:auto; }
+  .top-in .brand svg,.nav-inner .brand svg { max-width:30vw; }
+  .shell > header.nav .nav-cta { display:inline-flex; white-space:nowrap; }
+}
+@media(max-width:480px){ .top-in .lang-sw {display:none;} }
+@media(max-width:480px) {
+  .nav-inner .lang-sw, .top-in .lang-sw { display:none; }
+  .nav-inner, .top-in {gap:6px;}
+  .vn-root > summary { padding-inline:9px; }
+  .shell > header.nav .nav-cta { padding-inline:7px; font-size:9px; letter-spacing:.035em; }
+}
+
