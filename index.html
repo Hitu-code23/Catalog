@@ -1570,7 +1570,205 @@ footer.v-signoff>.footer-inner,footer.v-signoff>.foot-in{border-bottom:0;border-
 [dir=rtl] .v-directory{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
 @media(max-width:850px){.v-directory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.v-foot-brand{grid-column:1/-1}}
 @media(max-width:660px){.v-directory{padding-bottom:105px;padding-inline-end:66px}.v-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}.v-directory .v-foot-group a{padding-block:6px}.v-foot-meta{margin-top:24px}}
-</style></head>
+</style>    <style id="stx-css">
+      /* ============================================================
+         HOME — SMART TOOLS TEASER (cinematic: pinned horizontal track on desktop,
+         stacking cards on phones/tablets, plain grid with reduced motion)
+         ============================================================ */
+      .stx { --stx-bg: #0d0b12; --stx-card: #16131d; --stx-line: rgba(214,204,238,.14); --stx-v: #7c5cff; --stx-v2: #bca9ff; --stx-text: #f3eff4; --stx-muted: #a79fb4;
+        position: relative; z-index: 1; background: var(--stx-bg); color: var(--stx-text); content-visibility: visible; isolation: isolate; }
+      .stx-pin { position: relative; padding: clamp(84px, 10vw, 130px) 0 clamp(70px, 9vw, 120px); }
+      .stx-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+      .stx-orb { position: absolute; left: 8%; top: 18%; width: 46vw; height: 46vw; max-width: 760px; max-height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(124,92,255,.42), rgba(124,92,255,0) 68%); filter: blur(10px); transform: translate3d(var(--ox, 0px), 0, 0); will-change: transform; }
+      .stx-orb--2 { left: auto; right: -10%; top: 52%; width: 34vw; height: 34vw; background: radial-gradient(circle, rgba(243,166,222,.22), rgba(243,166,222,0) 68%); transform: translate3d(calc(var(--ox, 0px) * -.6), 0, 0); }
+      .stx-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 55%, #000 30%, transparent 75%); }
+      .stx-word { position: absolute; left: 0; bottom: -0.12em; white-space: nowrap; font: 700 clamp(120px, 21vw, 340px)/.9 Kanit, sans-serif; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px rgba(188,169,255,.16); transform: translate3d(var(--wx, 0px), 0, 0); will-change: transform; }
+
+      .stx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: clamp(34px, 5vw, 60px); }
+      .stx-head .eyebrow { color: var(--stx-muted); }
+      .stx-title { margin: 18px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: .9; color: var(--stx-text); }
+      .stx-title em { font-family: var(--studio-serif, 'Instrument Serif', Georgia, serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; color: var(--stx-v2); -webkit-text-fill-color: var(--stx-v2); background: none; }
+      .stx-line { display: inline-block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; vertical-align: top; }
+      .stx-w { display: inline-block; transform: translateY(0); transition: transform 1.1s cubic-bezier(.16,1,.3,1); }
+      .stx.js .stx-w { transform: translateY(108%); }
+      .stx.js.is-in .stx-w { transform: translateY(0); }
+      .stx.js.is-in .stx-line:nth-of-type(2) .stx-w { transition-delay: .12s; }
+      .stx-head-r { max-width: 380px; flex: 0 1 380px; }
+      .stx-head-r p { margin: 0; color: var(--stx-muted); font-size: 14px; line-height: 1.65; }
+      .stx-progress { display: none; align-items: center; gap: 14px; margin-top: 22px; color: var(--stx-muted); font: 600 10px/1 Kanit, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+      .stx-count b { color: var(--stx-text); font-weight: 600; }
+      .stx-bar { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(255,255,255,.1); overflow: hidden; }
+      .stx-bar i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--stx-v), var(--stx-v2)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+      .stx-hint { display: inline-flex; align-items: center; gap: 8px; }
+      .stx-hint::after { content: ''; width: 18px; height: 1px; background: currentColor; animation: stxHint 1.6s ease-in-out infinite; }
+      @keyframes stxHint { 0%, 100% { transform: translateX(0); opacity: .4; } 50% { transform: translateX(6px); opacity: 1; } }
+
+      /* ---------- cards (shared) ---------- */
+      .stx-track { width: min(1180px, calc(100% - clamp(36px, 9vw, 128px))); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+      .stx-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--stx-line); border-radius: 26px; background: linear-gradient(165deg, #1b1724, var(--stx-card) 45%, #110f17); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden; transform-origin: 50% 50%; transition: border-color .5s ease, box-shadow .5s ease; }
+      .stx-card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(140deg, rgba(188,169,255,.9), rgba(124,92,255,.15) 40%, transparent 60%, rgba(243,166,222,.5)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+      .stx-card.is-active::before { opacity: 1; }
+      .stx-card.is-active { box-shadow: 0 40px 100px -40px rgba(124,92,255,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+      .stx-mock { position: relative; flex: 1 1 auto; min-height: 210px; margin: 12px 12px 0; padding: 14px; border-radius: 18px; background: radial-gradient(120% 90% at 20% 0%, rgba(124,92,255,.16), transparent 60%), #0e0c13; border: 1px solid rgba(255,255,255,.06); overflow: hidden; display: flex; flex-direction: column; font-size: 12px; }
+      .sm-cap { position: absolute; right: 12px; bottom: 9px; color: rgba(214,204,238,.38); font: 500 9px/1 Kanit, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+      .stx-body { position: relative; padding: 20px 22px 22px; }
+      .stx-badge { display: inline-flex; padding: 6px 10px; border: 1px solid rgba(188,169,255,.3); border-radius: 999px; color: var(--stx-v2); font: 600 9px/1 Kanit, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+      .stx-body h3 { margin: 14px 0 8px; font: 500 clamp(21px, 1.9vw, 26px)/1.08 Kanit, sans-serif; letter-spacing: -.035em; }
+      .stx-body p { margin: 0; color: var(--stx-muted); font-size: 13.5px; line-height: 1.55; }
+      .stx-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--stx-line); }
+      .stx-price strong { display: block; font: 500 clamp(22px, 2vw, 28px)/1 Kanit, sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+      .stx-price small { display: block; margin-top: 6px; color: var(--stx-muted); font-size: 11px; }
+      .stx-ask, .stx-cta { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; padding: 9px 9px 9px 16px; border: 1px solid rgba(188,169,255,.35); border-radius: 999px; color: var(--stx-text); font: 600 10px/1 Kanit, sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; transition: background .3s ease, border-color .3s ease, transform .3s cubic-bezier(.23,1,.32,1); }
+      .stx-ask:hover, .stx-cta:hover { background: rgba(124,92,255,.2); border-color: var(--stx-v2); transform: translateY(-2px); }
+      .stx-ask-ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--stx-v); color: #fff; box-shadow: 0 0 16px rgba(124,92,255,.6); }
+      .stx-ask-ic svg { width: 13px; height: 13px; }
+      .stx-ask:focus-visible, .stx-cta:focus-visible { outline: 2px solid var(--stx-v2); outline-offset: 3px; }
+
+      /* "+4 more" card */
+      .stx-card--more { justify-content: space-between; background: radial-gradient(120% 80% at 100% 0%, rgba(124,92,255,.35), transparent 60%), linear-gradient(165deg, #1d1729, #120f19); }
+      .stx-more { padding: 26px 24px 0; }
+      .stx-more h3 { margin: 16px 0 20px; font: 500 clamp(28px, 2.6vw, 38px)/1 Kanit, sans-serif; letter-spacing: -.045em; }
+      .stx-more ul { margin: 0; padding: 0; list-style: none; }
+      .stx-more li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 0; border-top: 1px solid var(--stx-line); font-size: 13.5px; }
+      .stx-more li b { flex: 0 0 auto; color: var(--stx-v2); font-weight: 500; font-size: 12.5px; }
+      .stx-more li em { margin-left: 6px; padding: 3px 7px; border-radius: 999px; background: var(--stx-v); color: #fff; font: 600 8.5px/1 Kanit, sans-serif; font-style: normal; letter-spacing: .12em; text-transform: uppercase; vertical-align: 2px; }
+      .stx-cta { margin: 22px 24px 24px; justify-content: space-between; padding: 14px 14px 14px 20px; background: linear-gradient(123deg, #5b3df5, #7c5cff 55%, #a48bff); border-color: transparent; box-shadow: 0 16px 40px -14px rgba(124,92,255,.8); }
+      .stx-cta .stx-ask-ic { background: #fff; color: #5b3df5; box-shadow: none; }
+      .stx-cta:hover { background: linear-gradient(123deg, #6a4cff, #8b6dff 55%, #b29cff); }
+
+      /* ---------- mock: WhatsApp chat ---------- */
+      .sm-head { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.06); flex: 0 0 auto; }
+      .sm-head b { font-weight: 600; font-size: 12px; }
+      .sm-av { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #f3a6de, #7c5cff); flex: 0 0 auto; }
+      .sm-av--ai { background: conic-gradient(from 45deg, #7c5cff, #bca9ff, #7c5cff); box-shadow: 0 0 12px rgba(124,92,255,.6); }
+      .sm-on { color: #5fd38d; font-size: 10px; }
+      .sm-lang { margin-left: auto; padding: 3px 7px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--stx-muted); font-size: 9px; letter-spacing: .08em; }
+      .sm-feed { display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; flex: 1 1 auto; min-height: 0; overflow: hidden; padding-bottom: 14px; }
+      .sm-in, .sm-out { margin: 0; max-width: 82%; padding: 8px 11px; border-radius: 14px; line-height: 1.4; font-size: 11.5px; }
+      .sm-in { align-self: flex-start; background: rgba(255,255,255,.08); border-bottom-left-radius: 4px; }
+      .sm-out { align-self: flex-end; background: linear-gradient(135deg, #5b3df5, #7c5cff); color: #fff; border-bottom-right-radius: 4px; }
+      .sm-ok { background: linear-gradient(135deg, #1f8a54, #2fb36f); }
+      .sm-typing { display: inline-flex; gap: 4px; padding: 10px 12px; }
+      .sm-typing i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.85); animation: smDot 1s ease-in-out infinite; }
+      .sm-typing i:nth-child(2) { animation-delay: .15s; } .sm-typing i:nth-child(3) { animation-delay: .3s; }
+      @keyframes smDot { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-3px); opacity: 1; } }
+
+      /* ---------- mock: AI Manager report ---------- */
+      .sm-report .sm-feed { justify-content: flex-start; }
+      .sm-hello { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; }
+      .sm-row { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); }
+      .sm-row span { color: var(--stx-muted); font-size: 11px; }
+      .sm-row strong { grid-row: span 2; align-self: center; font: 500 20px/1 Kanit, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      .sm-row em { font-style: normal; font-size: 10px; color: var(--stx-muted); }
+      .sm-row em.up { color: #5fd38d; }
+      .sm-flag { display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 0; padding: 9px 10px; border-radius: 10px; background: rgba(124,92,255,.14); border: 1px solid rgba(188,169,255,.25); font-size: 11px; line-height: 1.4; }
+      .sm-flag i { width: 7px; height: 7px; margin-top: 4px; border-radius: 50%; background: var(--stx-v2); box-shadow: 0 0 10px var(--stx-v2); flex: 0 0 auto; }
+
+      /* ---------- mock: Google Sheet → website ---------- */
+      .sm-split { position: relative; display: grid; grid-template-columns: 1.15fr auto 1fr; align-items: center; gap: 10px; flex: 1 1 auto; padding-bottom: 14px; }
+      .sm-gs { border-radius: 10px; background: #f4f2f7; color: #1d1a22; overflow: hidden; font-size: 9.5px; box-shadow: 0 10px 30px -12px rgba(0,0,0,.6); }
+      .sm-gs-top { display: flex; align-items: center; gap: 6px; padding: 7px 8px; background: #fff; font-weight: 600; font-size: 10px; border-bottom: 1px solid #e4e0ea; }
+      .sm-gs-top i { width: 11px; height: 13px; border-radius: 2px; background: #1ea362; }
+      .sm-gs-row { display: grid; grid-template-columns: 1.4fr 1fr; border-bottom: 1px solid #e4e0ea; }
+      .sm-gs-row span { padding: 6px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .sm-gs-row span + span { border-left: 1px solid #e4e0ea; font-variant-numeric: tabular-nums; }
+      .sm-gs-h { background: #ece9f1; color: #6d6677; font-weight: 600; }
+      .sm-cell { position: relative; transition: background .3s ease, box-shadow .3s ease; }
+      .sm-cell.on { background: #e8f6ee; box-shadow: inset 0 0 0 2px #1ea362; font-weight: 600; }
+      .sm-sync { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(124,92,255,.18); color: var(--stx-v2); }
+      .sm-sync svg { width: 16px; height: 16px; }
+      .sm-sync.on svg { animation: smSpin .9s cubic-bezier(.4,0,.2,1) 2; }
+      @keyframes smSpin { to { transform: rotate(360deg); } }
+      .sm-site { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: 10px; background: #0b0910; border: 1px solid rgba(255,255,255,.08); font-size: 10.5px; }
+      .sm-site-bar { display: flex; gap: 3px; } .sm-site-bar i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.18); }
+      .sm-car { height: 46px; border-radius: 7px; background: radial-gradient(60% 50% at 50% 80%, rgba(0,0,0,.6), transparent), linear-gradient(135deg, #2b2536, #4a3d67 60%, #7c5cff); position: relative; overflow: hidden; }
+      .sm-car::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 10px; height: 12px; border-radius: 6px 6px 3px 3px; background: #0b0910; box-shadow: 0 -8px 0 -2px #1a1522; }
+      .sm-site b { font-size: 11px; }
+      .sm-site-price { color: var(--stx-v2); font-weight: 600; font-variant-numeric: tabular-nums; transition: color .3s ease, text-shadow .3s ease; }
+      .sm-site-price.on { color: #fff; text-shadow: 0 0 14px rgba(188,169,255,.9); animation: smFlash .9s ease; }
+      @keyframes smFlash { 0% { transform: scale(1); } 35% { transform: scale(1.08); } 100% { transform: scale(1); } }
+      .sm-site-btn { align-self: flex-start; padding: 4px 8px; border-radius: 999px; background: #25d366; color: #05210f; font-weight: 600; font-size: 9px; }
+
+      /* ---------- mock: quote calculator ---------- */
+      .sm-quote { gap: 10px; }
+      .sm-q-title { font-weight: 600; font-size: 12.5px; }
+      .sm-q-group { display: flex; flex-direction: column; gap: 6px; }
+      .sm-q-group > span { color: var(--stx-muted); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; }
+      .sm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .sm-chips i { font-style: normal; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: var(--stx-muted); font-size: 11px; transition: background .35s ease, color .35s ease, border-color .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1); }
+      .sm-chips i.on { background: var(--stx-v); border-color: var(--stx-v); color: #fff; transform: scale(1.06); }
+      .sm-q-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.12); }
+      .sm-q-total > span { color: var(--stx-muted); font-size: 11px; }
+      .sm-q-total strong { font: 500 22px/1 Kanit, sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+      .sm-q-btn { align-self: stretch; margin-bottom: 14px; padding: 8px; border-radius: 10px; background: #25d366; color: #05210f; text-align: center; font-weight: 600; font-size: 11px; }
+      .sm-q-btn.on { animation: smPulse 1.6s ease-out 1 .2s; }
+      @keyframes smPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.6); } 100% { box-shadow: 0 0 0 14px rgba(37,211,102,0); } }
+
+      /* timed pop-ins: hidden only once the script is running (so no-JS shows everything) */
+      .stx.js .sm-a { opacity: 0; transform: translateY(8px) scale(.97); transition: opacity .45s ease, transform .55s cubic-bezier(.34,1.4,.64,1); }
+      .stx.js .sm-a.on { opacity: 1; transform: none; }
+      .stx.js .sm-typing.sm-a { display: none; }
+      .stx.js .sm-typing.sm-a.on { display: inline-flex; }
+
+      /* ---------- desktop: pinned horizontal showcase ---------- */
+      .stx[data-mode="pin"] .stx-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 34px; box-sizing: border-box; overflow: hidden; }
+      .stx[data-mode="pin"] .stx-head { flex: 0 0 auto; margin-bottom: 26px; }
+      .stx[data-mode="pin"] .stx-title { font-size: clamp(44px, 5vw, 80px); }
+      .stx[data-mode="pin"] .stx-progress { display: flex; }
+      .stx[data-mode="pin"] .stx-viewport { flex: 1 1 auto; min-height: 0; max-height: 620px; overflow: visible; }
+      .stx[data-mode="pin"] .stx-track { display: flex; gap: 26px; width: max-content; height: 100%; margin: 0; padding: 0 max(calc((100vw - 1180px) / 2), clamp(18px, 4.5vw, 64px)); will-change: transform; perspective: 1400px; }
+      .stx[data-mode="pin"] .stx-card { width: clamp(320px, 28vw, 410px); height: 100%; will-change: transform; }
+      .stx[data-mode="pin"] .stx-mock { min-height: 150px; }
+
+      /* ---------- phones & tablets: stacking cards ---------- */
+      .stx[data-mode="stack"] .stx-track { display: block; max-width: 560px; }
+      .stx[data-mode="stack"] .stx-card { position: sticky; top: calc(84px + var(--i) * 12px); margin-bottom: 22px; min-height: min(560px, calc(100svh - 130px)); will-change: transform; }
+      .stx[data-mode="stack"] .stx-card:last-child { margin-bottom: 0; }
+      .stx[data-mode="stack"] .stx-mock { min-height: 230px; }
+      .stx[data-mode="stack"] .stx-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .stx[data-mode="stack"] .stx-head-r { max-width: 520px; flex: none; }
+
+
+      /* shorter laptop screens: tighten the pinned layout so the cards still fit */
+      @media (max-height: 860px) {
+        .stx[data-mode="pin"] .stx-pin { padding: 84px 0 24px; }
+        .stx[data-mode="pin"] .stx-title { font-size: clamp(38px, min(4.4vw, 7.6vh), 66px); }
+        .stx[data-mode="pin"] .stx-head { margin-bottom: 18px; }
+        .stx[data-mode="pin"] .stx-head-r { flex-basis: 320px; max-width: 320px; }
+        .stx[data-mode="pin"] .stx-head-r p { font-size: 13px; line-height: 1.55; }
+        .stx[data-mode="pin"] .stx-progress { margin-top: 14px; }
+        .stx[data-mode="pin"] .stx-mock { margin: 10px 10px 0; padding: 12px; }
+        .stx[data-mode="pin"] .stx-body { padding: 14px 20px 16px; }
+        .stx[data-mode="pin"] .stx-body h3 { margin: 10px 0 6px; font-size: 21px; }
+        .stx[data-mode="pin"] .stx-body p { font-size: 12.5px; line-height: 1.5; }
+        .stx[data-mode="pin"] .stx-foot { margin-top: 12px; padding-top: 12px; }
+        .stx[data-mode="pin"] .stx-price strong { font-size: 22px; }
+        .stx[data-mode="pin"] .stx-more { padding: 20px 20px 0; }
+        .stx[data-mode="pin"] .stx-more h3 { margin: 12px 0 12px; font-size: 28px; }
+        .stx[data-mode="pin"] .stx-more li { padding: 9px 0; font-size: 12.5px; }
+        .stx[data-mode="pin"] .stx-cta { margin: 14px 20px 18px; }
+        .stx[data-mode="pin"] .sm-quote { gap: 7px; }
+        .stx[data-mode="pin"] .sm-chips i { padding: 5px 9px; }
+        .stx[data-mode="pin"] .sm-q-btn { margin-bottom: 18px; padding: 7px; }
+      }
+      @media (max-width: 680px) {
+        .stx-title { font-size: clamp(40px, 12vw, 60px); }
+        .stx-body { padding: 18px 18px 20px; }
+        .stx-mock { margin: 10px 10px 0; }
+        .stx-more { padding: 22px 20px 0; }
+        .stx-cta { margin: 20px; }
+        .stx-word { font-size: 34vw; bottom: 0; }
+      }
+      @media (max-width: 380px) {
+        .sm-split { grid-template-columns: 1fr; }
+        .sm-sync { justify-self: center; transform: rotate(90deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stx .stx-w, .stx .sm-a, .stx .stx-card { transition: none !important; }
+        .stx-hint::after, .sm-typing i { animation: none; }
+      }
+    </style>
+  </head>
   <body>
     <div id="vlIntro" aria-hidden="true">
       <div class="vi-panel vi-top"></div><div class="vi-panel vi-bot"></div>
@@ -1658,6 +1856,127 @@ footer.v-signoff>.footer-inner,footer.v-signoff>.foot-in{border-bottom:0;border-
               </article>
             </div>
           </div></div>
+        </section>
+
+        <section class="stx" id="smart-tools" aria-labelledby="stxTitle" data-mode="static">
+          <div class="stx-pin">
+            <div class="stx-bg" aria-hidden="true"><i class="stx-orb"></i><i class="stx-orb stx-orb--2"></i><i class="stx-grid"></i><span class="stx-word">SMART TOOLS</span></div>
+            <div class="container stx-head">
+              <div class="stx-head-l">
+                <span class="eyebrow">02 / Smart tools</span>
+                <h2 class="stx-title display" id="stxTitle"><span class="stx-line"><span class="stx-w">Tools most businesses</span></span> <span class="stx-line"><span class="stx-w"><em>can’t get.</em></span></span></h2>
+              </div>
+              <div class="stx-head-r">
+                <p>Custom AI and web tools for Dubai businesses. Most agencies don’t offer them, because they need design, code and AI working together.</p>
+                <div class="stx-progress" aria-hidden="true"><span class="stx-count"><b>01</b> / 05</span><span class="stx-bar"><i></i></span><span class="stx-hint">Scroll</span></div>
+              </div>
+            </div>
+            <div class="stx-viewport">
+              <div class="stx-track">
+
+                <article class="stx-card" style="--i:0">
+                  <div class="stx-mock sm-chat" aria-hidden="true">
+                    <div class="sm-head"><span class="sm-av"></span><b>Your salon</b><span class="sm-on">online</span><span class="sm-lang">EN · ع · RU</span></div>
+                    <div class="sm-feed">
+                      <p class="sm-in sm-a" data-at="150">Hi, any slots for gel nails tonight?</p>
+                      <p class="sm-out sm-typing sm-a" data-at="800" data-off="1850"><i></i><i></i><i></i></p>
+                      <p class="sm-out sm-a" data-at="1900">Yes, 9.30pm or 10.15pm. A gel manicure is AED 110. Shall I book 9.30pm?</p>
+                      <p class="sm-in sm-a" data-at="3000">9.30pm, please.</p>
+                      <p class="sm-out sm-ok sm-a" data-at="3800">You’re booked in for 9.30pm ✓</p>
+                    </div>
+                    <span class="sm-cap">Example conversation</span>
+                  </div>
+                  <div class="stx-body">
+                    <span class="stx-badge">Monthly</span>
+                    <h3>AI WhatsApp Receptionist</h3>
+                    <p>Answers your customers on WhatsApp 24/7 in English, Arabic or Russian, quotes your real prices and books appointments.</p>
+                    <div class="stx-foot"><div class="stx-price"><strong>AED <span data-count="2500">2,500</span></strong><small>set-up + AED 500 / month</small></div><a class="stx-ask" href="/contact/?service=AI+WhatsApp+Receptionist" aria-label="Ask about the AI WhatsApp Receptionist">Ask <span class="stx-ask-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></div>
+                  </div>
+                </article>
+
+                <article class="stx-card" style="--i:1">
+                  <div class="stx-mock sm-report" aria-hidden="true">
+                    <div class="sm-head"><span class="sm-av sm-av--ai"></span><b>AI Manager</b><span class="sm-on">7.30am</span></div>
+                    <div class="sm-feed">
+                      <b class="sm-hello sm-a" data-at="150">Good morning. Here’s yesterday:</b>
+                      <div class="sm-row sm-a" data-at="600"><span>Bookings</span><strong data-count="23">23</strong><em class="up">+4 vs last week</em></div>
+                      <div class="sm-row sm-a" data-at="1000"><span>New leads</span><strong data-count="7">7</strong><em>2 waiting for a reply</em></div>
+                      <div class="sm-row sm-a" data-at="1400"><span>Google reviews</span><strong>2 new</strong><em class="up">both 5★</em></div>
+                      <p class="sm-flag sm-a" data-at="2200"><i></i>Thursday evening is fully booked. Open one extra slot?</p>
+                    </div>
+                    <span class="sm-cap">Example report</span>
+                  </div>
+                  <div class="stx-body">
+                    <span class="stx-badge">Monthly</span>
+                    <h3>AI Manager daily report</h3>
+                    <p>One WhatsApp message every morning: yesterday’s bookings, new leads, reviews and anything that needs your attention.</p>
+                    <div class="stx-foot"><div class="stx-price"><strong>AED <span data-count="3000">3,000</span></strong><small>set-up + AED 500 / month</small></div><a class="stx-ask" href="/contact/?service=AI+Manager+Daily+Report" aria-label="Ask about the AI Manager daily report">Ask <span class="stx-ask-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></div>
+                  </div>
+                </article>
+
+                <article class="stx-card" style="--i:2">
+                  <div class="stx-mock sm-sheet" aria-hidden="true">
+                    <div class="sm-split">
+                      <div class="sm-gs">
+                        <div class="sm-gs-top"><i></i>Fleet prices</div>
+                        <div class="sm-gs-row sm-gs-h"><span>Car</span><span>Per day</span></div>
+                        <div class="sm-gs-row"><span>Range Rover Sport</span><span>AED 1,200</span></div>
+                        <div class="sm-gs-row"><span>Mercedes G63</span><span class="sm-cell" data-at="900" data-swap="AED 1,950">AED 2,400</span></div>
+                        <div class="sm-gs-row"><span>Porsche 911</span><span>AED 2,100</span></div>
+                      </div>
+                      <span class="sm-sync" data-at="1500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2.5v3.7h-3.7M5.5 21.5v-3.7h3.7"/></svg></span>
+                      <div class="sm-site">
+                        <div class="sm-site-bar"><i></i><i></i><i></i></div>
+                        <div class="sm-car"></div>
+                        <b>Mercedes G63</b>
+                        <span class="sm-site-price" data-at="2100" data-swap="AED 1,950 / day">AED 2,400 / day</span>
+                        <span class="sm-site-btn">Book on WhatsApp</span>
+                      </div>
+                    </div>
+                    <span class="sm-cap">Edit the sheet, the site updates</span>
+                  </div>
+                  <div class="stx-body">
+                    <span class="stx-badge">Add-on</span>
+                    <h3>Live website from a Google Sheet</h3>
+                    <p>Change your cars, menu or prices in a Google Sheet and your website updates itself. No website editor to learn.</p>
+                    <div class="stx-foot"><div class="stx-price"><strong>+AED <span data-count="1000">1,000</span></strong><small>on any website package</small></div><a class="stx-ask" href="/contact/?service=Sheet-Powered+Live+Website" aria-label="Ask about a live website from a Google Sheet">Ask <span class="stx-ask-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></div>
+                  </div>
+                </article>
+
+                <article class="stx-card" style="--i:3">
+                  <div class="stx-mock sm-quote" aria-hidden="true">
+                    <div class="sm-q-title">Get your event quote</div>
+                    <div class="sm-q-group"><span>Event</span><div class="sm-chips"><i>Wedding</i><i class="sm-chip" data-at="600" data-sel>Corporate</i><i>Birthday</i></div></div>
+                    <div class="sm-q-group"><span>Extras</span><div class="sm-chips"><i class="sm-chip" data-at="1300" data-sel>DJ</i><i>Catering</i><i class="sm-chip" data-at="2000" data-sel>Photo booth</i></div></div>
+                    <div class="sm-q-total"><span>Estimated total</span><strong>AED <span class="sm-total" data-steps="3200,4450@600,5250@1300,5750@2000">3,200</span></strong></div>
+                    <span class="sm-q-btn sm-a" data-at="2700">Send quote on WhatsApp</span>
+                    <span class="sm-cap">Example calculator</span>
+                  </div>
+                  <div class="stx-body">
+                    <span class="stx-badge">One-off</span>
+                    <h3>Instant quote calculator</h3>
+                    <p>Customers pick their options, see a price straight away and send it to you on WhatsApp as a ready lead.</p>
+                    <div class="stx-foot"><div class="stx-price"><strong>AED <span data-count="1500">1,500</span></strong><small>Starting price · one-off</small></div><a class="stx-ask" href="/contact/?service=Instant+Quote+Calculator" aria-label="Ask about the instant quote calculator">Ask <span class="stx-ask-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></div>
+                  </div>
+                </article>
+
+                <article class="stx-card stx-card--more" style="--i:4">
+                  <div class="stx-more">
+                    <span class="stx-badge">+4 more</span>
+                    <h3>There’s more in the toolkit.</h3>
+                    <ul>
+                      <li class="sm-a" data-at="150"><span>Competitor watch report</span><b>AED 600 / month</b></li>
+                      <li class="sm-a" data-at="350"><span>Review insights &amp; reply drafts</span><b>AED 400 / month</b></li>
+                      <li class="sm-a" data-at="550"><span>3D &amp; virtual tour experiences</span><b>From AED 3,000</b></li>
+                      <li class="sm-a" data-at="750"><span>Custom web apps <em>New</em></span><b>From AED 12,000</b></li>
+                    </ul>
+                  </div>
+                  <a class="stx-cta" href="/smart-tools/">Explore all 8 smart tools <span class="stx-ask-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
+                </article>
+
+              </div>
+            </div>
+          </div>
         </section>
 
         </main>
@@ -2241,5 +2560,139 @@ function start(){
     });
   });
 })();
-</script><script>const signature=document.querySelector('.v-signature'),pin=signature.querySelector('.brand-turn'),reduce=matchMedia('(prefers-reduced-motion:reduce)');signature.addEventListener('pointermove',e=>{if(reduce.matches)return;const r=signature.getBoundingClientRect();signature.style.setProperty('--glow',(100*(e.clientX-r.left)/r.width)+'%')});signature.addEventListener('pointerdown',()=>{if(!reduce.matches)pin.parentNode.animate([{opacity:.55},{opacity:1}],{duration:500});if(!reduce.matches)pin.getAnimations().forEach(a=>{a.updatePlaybackRate(4);setTimeout(()=>a.updatePlaybackRate(1),700)})});</script></body>
+</script><script>const signature=document.querySelector('.v-signature'),pin=signature.querySelector('.brand-turn'),reduce=matchMedia('(prefers-reduced-motion:reduce)');signature.addEventListener('pointermove',e=>{if(reduce.matches)return;const r=signature.getBoundingClientRect();signature.style.setProperty('--glow',(100*(e.clientX-r.left)/r.width)+'%')});signature.addEventListener('pointerdown',()=>{if(!reduce.matches)pin.parentNode.animate([{opacity:.55},{opacity:1}],{duration:500});if(!reduce.matches)pin.getAnimations().forEach(a=>{a.updatePlaybackRate(4);setTimeout(()=>a.updatePlaybackRate(1),700)})});</script>    <script>
+      /* HOME — Smart tools teaser: pinned horizontal scroll (desktop), stacking cards (phones), timed mock animations */
+      (function () {
+        const sec = document.getElementById('smart-tools');
+        if (!sec) return;
+        const pin = sec.querySelector('.stx-pin');
+        const vp = sec.querySelector('.stx-viewport');
+        const track = sec.querySelector('.stx-track');
+        const cards = [...track.children];
+        const bar = sec.querySelector('.stx-progress');
+        const count = sec.querySelector('.stx-count b');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        const pinMq = matchMedia('(min-width: 1000px) and (min-height: 600px)');
+        const fmt = (n) => Math.round(n).toLocaleString('en-US');
+        let mode = '', shift = 0, raf = 0, near = false, active = -1;
+
+        sec.classList.add('js');
+
+        /* ---- per-card timeline: runs once, the first time a card becomes active ---- */
+        function countUp(el, to, from, dur) {
+          if (reduce.matches) { el.textContent = fmt(to); return; }
+          const t0 = performance.now();
+          const step = (t) => {
+            const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            el.textContent = fmt(from + (to - from) * e);
+            if (k < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+        function play(card) {
+          if (card.dataset.played) return;
+          card.dataset.played = '1';
+          const now = reduce.matches;
+          const later = (ms, fn) => (now ? fn() : setTimeout(fn, ms));
+          card.querySelectorAll('.sm-a').forEach((el) => {
+            if (now && el.dataset.off) return;            /* skip the typing dots when there is no motion */
+            later(+el.dataset.at || 0, () => el.classList.add('on'));
+            if (el.dataset.off && !now) setTimeout(() => el.classList.remove('on'), +el.dataset.off);
+          });
+          card.querySelectorAll('[data-swap]').forEach((el) => later(+el.dataset.at || 0, () => { el.textContent = el.dataset.swap; el.classList.add('on'); }));
+          card.querySelectorAll('.sm-sync, .sm-chip').forEach((el) => later(+el.dataset.at || 0, () => el.classList.add('on')));
+          card.querySelectorAll('[data-count]').forEach((el) => countUp(el, +el.dataset.count, 0, 1400));
+          card.querySelectorAll('[data-steps]').forEach((el) => {
+            const steps = el.dataset.steps.split(',').map((s) => { const [v, at] = s.split('@'); return { v: +v, at: +at || 0 }; });
+            let cur = steps[0].v;
+            steps.slice(1).forEach((s) => later(s.at, () => { countUp(el, s.v, cur, 600); cur = s.v; }));
+            if (now) el.textContent = fmt(steps[steps.length - 1].v);
+          });
+        }
+        function setActive(i) {
+          if (i === active) return;
+          active = i;
+          cards.forEach((c, k) => c.classList.toggle('is-active', k === i));
+          if (count) count.textContent = String(i + 1).padStart(2, '0');
+          if (cards[i]) play(cards[i]);
+        }
+
+        /* ---- layout per mode ---- */
+        function layout() {
+          mode = reduce.matches ? 'static' : pinMq.matches ? 'pin' : 'stack';
+          sec.dataset.mode = mode;
+          track.style.transform = '';
+          cards.forEach((c) => { c.style.transform = ''; c.style.filter = ''; c.style.opacity = ''; });
+          /* the pinned layout needs every card to fit the screen height; if one doesn't, stack instead */
+          if (mode === 'pin' && cards.some((c) => c.scrollHeight > c.clientHeight + 3)) { mode = 'stack'; sec.dataset.mode = mode; }
+          if (mode === 'pin') {
+            shift = Math.max(0, track.scrollWidth - vp.clientWidth);
+            sec.style.height = Math.round(pin.offsetHeight + shift * 1.5) + 'px';
+          } else {
+            shift = 0;
+            sec.style.height = '';
+          }
+          if (mode === 'static') cards.forEach(play);
+          frame();
+        }
+
+        /* ---- scroll frame ---- */
+        function frame() {
+          raf = 0;
+          const r = sec.getBoundingClientRect(), vh = innerHeight, vw = innerWidth;
+          if (mode === 'pin') {
+            const total = Math.max(1, sec.offsetHeight - pin.offsetHeight);
+            const p = Math.min(1, Math.max(0, -r.top / total));
+            const x = -p * shift;
+            track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+            sec.style.setProperty('--wx', (-p * shift * 0.35).toFixed(1) + 'px');
+            sec.style.setProperty('--ox', (p * vw * 0.45).toFixed(1) + 'px');
+            if (bar) bar.style.setProperty('--p', p.toFixed(4));
+            const focus = vw * (0.3 + 0.4 * p);   /* the "spotlight" sweeps left to right with the scroll */
+            cards.forEach((c, i) => {
+              const d = (c.offsetLeft + x + c.offsetWidth / 2 - focus) / vw;   /* layout positions, no rect reads */
+              const a = Math.min(1, Math.abs(d) * 1.6);
+              c.style.transform = `rotateY(${(-d * 14).toFixed(2)}deg) scale(${(1 - a * 0.07).toFixed(3)})`;
+              c.style.opacity = (1 - a * 0.38).toFixed(3);
+              if (r.top < vh * 0.6 && c.offsetLeft + x + c.offsetWidth / 2 < vw * 0.88) play(c);   /* start each mock as it slides into view */
+            });
+            if (r.top < vh * 0.6) setActive(Math.round(p * (cards.length - 1)));
+          } else if (mode === 'stack') {
+            sec.style.setProperty('--wx', ((r.top / vh) * 60).toFixed(1) + 'px');
+            let current = -1;
+            cards.forEach((c, i) => {
+              const b = c.getBoundingClientRect();
+              if (b.top < vh * 0.7) current = i;
+              const next = cards[i + 1];
+              if (!next) return;
+              const nb = next.getBoundingClientRect();
+              const ov = Math.min(1, Math.max(0, (b.bottom - nb.top) / b.height));
+              c.style.transform = ov ? `scale(${(1 - ov * 0.06).toFixed(3)})` : '';
+              c.style.filter = ov ? `brightness(${(1 - ov * 0.5).toFixed(3)})` : '';
+            });
+            if (current >= 0) setActive(current);
+          }
+        }
+        const onScroll = () => { if (near && !raf) raf = requestAnimationFrame(frame); };
+
+        /* only do work while the section is near the screen */
+        new IntersectionObserver((es) => {
+          es.forEach((e) => { near = e.isIntersecting; if (near) onScroll(); });
+        }, { rootMargin: '50% 0px 50% 0px' }).observe(sec);
+        /* headline entrance */
+        new IntersectionObserver((es, o) => {
+          es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('is-in'); o.disconnect(); } });
+        }, { threshold: 0.12 }).observe(sec.querySelector('.stx-head'));
+
+        let rt = 0;
+        const relayout = () => { clearTimeout(rt); rt = setTimeout(layout, 120); };
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', relayout, { passive: true });
+        [reduce, pinMq].forEach((m) => m.addEventListener ? m.addEventListener('change', layout) : m.addListener(layout));
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+        addEventListener('load', layout);
+        layout();
+      })();
+    </script>
+  </body>
 </html>
