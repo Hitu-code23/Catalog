@@ -1,0 +1,154 @@
+/* ==========================================================================
+   VELORIEN — CALM LAYER
+   Loaded last on every page. One dark canvas, one typeface (Kanit),
+   fewer labels. Glows and motion stay; mixed styles go.
+   ========================================================================== */
+:root {
+  --calm-bg: #111015;
+  --calm-surface: #1a1720;
+  --calm-raised: #221e29;
+  --calm-line: rgba(225, 215, 237, .13);
+  --calm-text: #f3eff4;
+  --calm-soft: #bab2c3;
+  --calm-muted: #8f8699;
+  --calm-accent: #bca9ff;
+  --calm-violet: #7c5cff;
+}
+
+/* ---------- 1. one dark canvas: no more light / dark switching ---------- */
+body .section:not(.hero),
+body .sec:not(.hero),
+body .quick-start,
+body .home-work,
+body .v-showcase,
+body .cta-band,
+body .stx,
+html body .services, html body .faq, html body .creative, html body .contact,
+html body .packages, html body .care, html body .automations, html body .tools,
+html body .process, html body .inquiry, html body .work,
+html body .sec--paper {
+  background: var(--calm-bg);
+  color: var(--calm-text);
+  border-top: 1px solid var(--calm-line);
+}
+.route-main > section:first-of-type, .route-main > .route-head + section { border-top: 0; }
+.contact::before, .cta-band .mkx { opacity: .035; filter: invert(1); }
+
+/* titles: solid colour, no gradient fills */
+body .section .section-title,
+body .section:is(.services, .creative, .faq, .contact) .section-title,
+body .package-intro .section-title,
+body :is(.sec--paper, .cta-band) .h2,
+body .h2, .hero h1.grad, .sec .h2.grad,
+.creative-copy .section-title, .contact .section-title {
+  color: var(--calm-text);
+  background: none;
+  -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* ---------- 2. one typeface: accents use colour, not a second font ---------- */
+body .section .section-title :is(em, span),
+body .section:is(.services, .creative, .faq, .contact) .section-title :is(em, span),
+html:not([dir=rtl]) :is(.hero h1, .h2) em,
+:is(.sec--paper, .cta-band) .h2 em,
+.creative-copy .section-title span, .contact .section-title span,
+.stx-title em, h1 em, h2 em {
+  font-family: inherit; font-style: normal; font-weight: inherit; font-size: inherit;
+  line-height: inherit; letter-spacing: inherit;
+  color: var(--calm-accent); -webkit-text-fill-color: var(--calm-accent); background: none;
+}
+.process .process-step h3 {
+  font: 500 clamp(24px, 2.3vw, 34px)/1.05 Kanit, system-ui, sans-serif;
+  letter-spacing: -.035em; color: var(--calm-text);
+}
+[dir=rtl] .process .process-step h3 { font-family: 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0; }
+
+/* ---------- 3. text colours inside the sections that used to be light ---------- */
+.services .section-summary, .creative-copy p, .service-row-body p, .contact-copy,
+.sec--paper .head p, .sec--paper .card p, .sec--paper .step p, .cta-band p,
+.faq .faq-item p, .faq-item p, .studio-campaign figcaption, .contact-meta p, .faq-cta {
+  color: var(--calm-soft);
+}
+.service-row { border-color: var(--calm-line); }
+.service-row-num { color: var(--calm-muted); }
+.service-row .service-tail, .service-tail { color: var(--calm-accent); }
+.service-tail::before { background: currentColor; }
+.eyebrow--dark { color: var(--calm-muted); }
+.eyebrow--dark::before { background: var(--calm-accent); }
+.faq-list, .faq-item, .faq .faq-item, .sec--paper .steps, .sec--paper .step { border-color: var(--calm-line); }
+.faq .faq-item summary, .faq-item summary { color: var(--calm-text); }
+.faq .faq-item[open] summary { color: var(--calm-accent); }
+.faq-item p a, .faq-cta a { color: var(--calm-text); border-bottom-color: rgba(243, 239, 244, .35); }
+.faq-trust div { background: var(--calm-surface); border-color: var(--calm-line); }
+.faq-trust span { color: var(--calm-muted); }
+.faq-who { background: var(--calm-surface); border: 1px solid var(--calm-line); }
+.creative-list { color: var(--calm-soft); }
+.creative-list li::before, .creative-price span, .sec--paper .card .ic, .sec--paper .step b { color: var(--calm-accent); }
+.contact-meta { border-color: var(--calm-line); }
+.contact-link { color: var(--calm-text); }
+.contact-link:hover { color: var(--calm-accent); }
+.contact-icon { border-color: rgba(243, 239, 244, .25); }
+.contact .btn-dark, .cta-band .btn-dark, .sec--paper .btn-dark {
+  background: transparent; border-color: rgba(243, 239, 244, .35); color: var(--calm-text);
+}
+.contact .btn-dark:hover, .cta-band .btn-dark:hover { background: rgba(243, 239, 244, .08); color: var(--calm-text); }
+.chips-row span { background: var(--calm-surface); border-color: var(--calm-line); color: var(--calm-soft); }
+
+/* ---------- 4. cards: one surface colour everywhere ---------- */
+body .sec--paper .card, .sec:not(.sec--paper) :is(.card, .tool, .pk, .price-card),
+.package-grid .package, .addon, .tools .tool, .tools .tool--wide,
+.care-card, .automations-card, .inquiry .inquiry-card, .work .work-foot, .quick-start-link {
+  background: var(--calm-surface);
+  border: 1px solid var(--calm-line);
+  box-shadow: none;
+}
+/* the "most chosen" package stays highlighted, but dark like the others */
+.package-grid .package--recommended, .sec .pk.pk--rec {
+  background: var(--calm-raised); color: var(--calm-text);
+  border: 1px solid rgba(188, 169, 255, .55);
+  box-shadow: 0 0 0 1px rgba(124, 92, 255, .18), 0 24px 60px -30px rgba(124, 92, 255, .55);
+}
+.package--recommended :is(.package-top, .package-foot, .package-features-toggle) { color: var(--calm-muted); }
+.package--recommended :is(.package-badge, .package-scope) { color: var(--calm-accent); }
+.package--recommended .package-best-for { color: var(--calm-soft); }
+.package--recommended .package-list { color: #b7c2c7; }
+.package--recommended :is(h3, .package-price, .package-foot strong) { color: var(--calm-text); }
+.package--recommended .package-list li::before { color: var(--calm-accent); }
+.package--recommended .package-rule { background: var(--calm-line); }
+.package--recommended .package-features-toggle { border-color: var(--calm-line); }
+.package--recommended .package-features-toggle .pm { color: var(--calm-muted); }
+.pk.pk--rec :is(h3, .price, .for, ul, .pk-foot, .pk-foot strong) { color: var(--calm-text); }
+.pk.pk--rec li::before { color: var(--calm-accent); }
+/* all three packages use the same accent (no pink third card) */
+.package:nth-child(3) :is(.package-badge, .package-scope) { color: var(--calm-accent); }
+.package:nth-child(3) .package-list li::before { color: var(--calm-accent); }
+
+/* ---------- 5. page title bar on inner pages: small, not a second giant heading ---------- */
+.route-head {
+  background: var(--calm-bg);
+  border-bottom: 1px solid var(--calm-line);
+  padding-block: clamp(22px, 3vw, 34px);
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px;
+}
+.route-head a { color: var(--calm-muted); font-size: 13px; }
+.route-head a::after { content: "/"; margin-inline-start: 14px; color: var(--calm-line); }
+.route-head h1 {
+  margin: 0; max-width: none;
+  font: 500 13px/1.4 Kanit, system-ui, sans-serif; letter-spacing: .02em; color: var(--calm-text);
+}
+[dir=rtl] .route-head h1 { font-size: 14px; line-height: 1.5; }
+
+/* ---------- 6. fewer floating extras ---------- */
+.vlc-teaser { display: none !important; }
+
+/* ---------- 7. eyebrow labels: quieter ---------- */
+.section .eyebrow, .sec .eyebrow, .stx .eyebrow { color: var(--calm-muted); letter-spacing: .14em; }
+
+/* the "Most chosen" badge sits in the corner so all three cards line up */
+.package-grid .package--recommended .package-top { position: absolute; top: 24px; inset-inline-end: 24px; margin: 0; }
+.package-grid .package--recommended .package-badge { padding: 5px 10px; border: 1px solid rgba(188, 169, 255, .45); border-radius: 999px; }
+
+/* quieter details */
+.contact::before { display: none; }
+.service-row-body h3 { text-transform: none; letter-spacing: -.03em; }
