@@ -348,9 +348,12 @@ body .stx { border-top: 1px solid var(--v-line-2); }
 }
 #top.vh-hero, .vh-hero.hero { display: block; height: auto; min-height: 0; max-height: none; gap: 0; grid-template: none; overflow: visible; isolation: auto; }
 .vh-stage .vl-glass-scene { position: absolute !important; inset: 0 0 0 auto !important; width: 66%; margin: 0 !important; z-index: -2; grid-area: auto !important; }
-.vh-stage .vh-kinetic { position: absolute !important; inset: 0 !important; width: auto; aspect-ratio: auto; border-radius: 0; z-index: -2; background: #0b0a10; }
-[dir=rtl] .vh-stage::before { background: linear-gradient(270deg, rgba(8,7,12,.92) 0%, rgba(8,7,12,.55) 50%, rgba(8,7,12,.1) 80%), linear-gradient(0deg, rgba(8,7,12,.7), rgba(8,7,12,0) 45%); }
-.vh-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,7,12,.92) 0%, rgba(8,7,12,.62) 46%, rgba(8,7,12,0) 75%), linear-gradient(0deg, rgba(8,7,12,.7), rgba(8,7,12,0) 45%); pointer-events: none; }
+.vh-stage .vh-kinetic { position: absolute !important; inset: 0 !important; width: auto; aspect-ratio: auto; border-radius: 0; z-index: -2; background: transparent; mix-blend-mode: screen; }
+.vh-silk { position: absolute; inset: 0; z-index: -3; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; }
+.vh-silk.is-on { opacity: 1; }
+.vh-stage .vl-glass-scene { mix-blend-mode: screen; }
+[dir=rtl] .vh-stage::before { background: linear-gradient(270deg, rgba(8,7,12,.72) 0%, rgba(8,7,12,.34) 42%, rgba(8,7,12,0) 68%), linear-gradient(0deg, rgba(8,7,12,.6), rgba(8,7,12,0) 42%); }
+.vh-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,7,12,.72) 0%, rgba(8,7,12,.34) 42%, rgba(8,7,12,0) 68%), linear-gradient(0deg, rgba(8,7,12,.6), rgba(8,7,12,0) 42%); pointer-events: none; }
 .vh-kicker { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; color: #d8d0e6; font: 600 11px/1 Kanit, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .vh-kicker b { width: 8px; height: 8px; background: #fff; border-radius: 1px; }
 .vh-hero h1 { margin: 0; max-width: 13ch; color: #fff !important; font: 700 clamp(44px, 6.6vw, 104px)/.92 Kanit, system-ui, sans-serif; letter-spacing: -.03em; text-transform: uppercase; }

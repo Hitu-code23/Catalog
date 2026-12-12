@@ -57,6 +57,7 @@
     <main>
         <section class="vh-hero hero" id="top">
           <div class="vh-stage">
+            <canvas class="vh-silk" aria-hidden="true"></canvas>
             <div class="kinetic-mark vh-kinetic" data-motion="identity" aria-hidden="true"><canvas></canvas></div>
             <div class="vh-copy">
               <span class="vh-kicker"><b></b>استوديو تصميم مواقع وذكاء اصطناعي · دبي</span>
@@ -196,5 +197,6 @@
         els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(e); });
       })();
     </script>
+    <script src="/assets/velorien/v2/silk.js" defer></script>
   </body>
 </html>
