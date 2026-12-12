@@ -389,6 +389,8 @@ body .stx { border-top: 1px solid var(--v-line-2); }
 .vh-lead { margin: 24px 0 0 !important; max-width: 46ch; color: #d6d0e0 !important; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.6; }
 .vh-lead::before { content: "// "; color: #a48bff; font-weight: 600; }
 .vh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.vh-assure { display: flex; align-items: center; gap: 8px; margin: 16px 0 0 !important; color: #cfc8da !important; font-size: 13px; }
+.vh-assure svg { width: 16px; height: 16px; flex: none; padding: 2px; border-radius: 50%; background: rgba(164,139,255,.18); color: #c9b8ff; }
 .vh-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 7px 6px 18px; border-radius: 11px; font: 600 12px/1 Kanit, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: transform .25s cubic-bezier(.23,1,.32,1), background .25s ease; }
 .vh-btn i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; font-style: normal; }
 .vh-btn svg { width: 15px; height: 15px; }
