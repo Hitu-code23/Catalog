@@ -57,10 +57,39 @@
   <link rel="stylesheet" href="/assets/velorien/v2.css">
 
 <style>
-.blog-hero{padding:clamp(5rem,12vw,9rem) 1.5rem 3rem;text-align:center;max-width:48rem;margin:0 auto}
-.blog-hero h1{font-family:Kanit,sans-serif;font-size:clamp(1.75rem,4.5vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#fff;margin:0 0 1rem}
-.blog-hero .blog-date{font-size:.85rem;color:rgba(255,255,255,.5);letter-spacing:.04em;text-transform:uppercase}
-.blog-hero .blog-read{font-size:.85rem;color:rgba(255,255,255,.5);margin-left:.75rem}
+/* ─── Blog landing hero ─── */
+.blog-hero-wrap{position:relative;padding:clamp(6rem,14vw,10rem) 1.5rem 4rem;text-align:center;overflow:hidden}
+.blog-hero-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(124,92,255,.12),transparent 70%);pointer-events:none}
+.blog-hero-wrap h1{font-family:Kanit,sans-serif;font-size:clamp(2rem,5.5vw,3.25rem);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff;margin:0 0 .75rem;position:relative}
+.blog-hero-wrap .blog-sub{color:rgba(255,255,255,.5);font-size:clamp(.95rem,1.8vw,1.1rem);max-width:30rem;margin:0 auto;line-height:1.5;position:relative}
+.blog-hero-wrap .blog-badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.2);border-radius:100px;padding:.35rem .9rem;font-size:.75rem;color:rgba(255,255,255,.7);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.5rem;position:relative}
+.blog-hero-wrap .blog-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#7C5CFF;animation:blogPulse 2s ease-in-out infinite}
+@keyframes blogPulse{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* ─── Article cards grid ─── */
+.blog-grid{max-width:60rem;margin:0 auto;padding:0 1.5rem 5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1.5rem}
+.blog-card{display:flex;flex-direction:column;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:1.75rem 1.5rem;text-decoration:none;transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden}
+.blog-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7C5CFF,#a78bfa);opacity:0;transition:opacity .25s}
+.blog-card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.3);background:rgba(255,255,255,.05)}
+.blog-card:hover::before{opacity:1}
+.blog-card .card-tag{display:inline-block;font-size:.7rem;color:#a78bfa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;font-weight:500}
+.blog-card h2{font-family:Kanit,sans-serif;font-size:1.2rem;font-weight:600;color:#fff;margin:0 0 .6rem;letter-spacing:-.01em;line-height:1.3}
+.blog-card p{color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.55;margin:0 0 1rem;flex:1}
+.blog-card .card-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06);padding-top:.75rem;margin-top:auto}
+.blog-card .card-meta{font-size:.75rem;color:rgba(255,255,255,.35);letter-spacing:.03em}
+.blog-card .card-arrow{width:28px;height:28px;border-radius:50%;background:rgba(124,92,255,.1);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+.blog-card .card-arrow svg{width:14px;height:14px;fill:none;stroke:#7C5CFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.blog-card:hover .card-arrow{background:rgba(124,92,255,.2);transform:translateX(2px)}
+
+/* ─── Article hero ─── */
+.art-hero{padding:clamp(5rem,12vw,9rem) 1.5rem 3rem;text-align:center;max-width:48rem;margin:0 auto;position:relative}
+.art-hero::before{content:"";position:absolute;top:-2rem;left:50%;width:200px;height:200px;background:#7C5CFF;border-radius:50%;filter:blur(120px);opacity:.08;transform:translateX(-50%);pointer-events:none}
+.art-hero .art-tag{display:inline-block;font-size:.7rem;color:#a78bfa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1rem;font-weight:500;position:relative}
+.art-hero h1{font-family:Kanit,sans-serif;font-size:clamp(1.75rem,4.5vw,2.75rem);font-weight:700;line-height:1.15;letter-spacing:-.02em;color:#fff;margin:0 0 1rem;position:relative}
+.art-hero .art-meta{font-size:.85rem;color:rgba(255,255,255,.45);letter-spacing:.04em;position:relative}
+.art-hero .art-meta span+span::before{content:"·";margin:0 .5rem}
+
+/* ─── Article body ─── */
 .blog-body{max-width:42rem;margin:0 auto;padding:0 1.5rem 4rem;color:rgba(255,255,255,.82);font-size:1.05rem;line-height:1.75}
 .blog-body h2{font-family:Kanit,sans-serif;font-size:1.45rem;font-weight:600;color:#fff;margin:2.5rem 0 1rem;letter-spacing:-.01em}
 .blog-body h3{font-family:Kanit,sans-serif;font-size:1.15rem;font-weight:500;color:#fff;margin:2rem 0 .75rem}
@@ -71,24 +100,27 @@
 .blog-body a{color:#7C5CFF;text-decoration:underline;text-underline-offset:.2em}
 .blog-body a:hover{color:#a78bfa}
 .blog-body blockquote{border-left:3px solid #7C5CFF;margin:1.5rem 0;padding:.75rem 1.25rem;color:rgba(255,255,255,.7);font-style:italic}
-.blog-body .blog-cta{background:rgba(124,92,255,.08);border:1px solid rgba(124,92,255,.25);border-radius:12px;padding:1.5rem 2rem;margin:2.5rem 0;text-align:center}
-.blog-body .blog-cta p{margin:0 0 .75rem;color:#fff;font-weight:500}
-.blog-body .blog-cta a{display:inline-block;background:#7C5CFF;color:#fff;text-decoration:none;padding:.6rem 1.5rem;border-radius:8px;font-weight:500;transition:background .2s}
-.blog-body .blog-cta a:hover{background:#6a4de0;color:#fff}
-.blog-body table{width:100%;border-collapse:collapse;margin:1.5rem 0}
-.blog-body th,.blog-body td{padding:.6rem .75rem;border:1px solid rgba(255,255,255,.12);text-align:left;font-size:.95rem}
-.blog-body th{background:rgba(255,255,255,.05);color:#fff;font-weight:600}
-/* Blog listing */
-.blog-list{max-width:52rem;margin:0 auto;padding:0 1.5rem 4rem}
-.blog-card{display:block;padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;transition:opacity .15s}
-.blog-card:hover{opacity:.85}
-.blog-card h2{font-family:Kanit,sans-serif;font-size:1.3rem;font-weight:600;color:#fff;margin:0 0 .5rem;letter-spacing:-.01em}
-.blog-card p{color:rgba(255,255,255,.6);font-size:.95rem;line-height:1.55;margin:0 0 .5rem}
-.blog-card .blog-card-meta{font-size:.8rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.04em}
+.blog-body .blog-cta{background:rgba(124,92,255,.06);border:1px solid rgba(124,92,255,.2);border-radius:16px;padding:2rem 2rem;margin:3rem 0;text-align:center;position:relative;overflow:hidden}
+.blog-body .blog-cta::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#7C5CFF,transparent)}
+.blog-body .blog-cta p{margin:0 0 1rem;color:#fff;font-weight:500;font-size:1.1rem}
+.blog-body .blog-cta a{display:inline-block;background:#7C5CFF;color:#fff;text-decoration:none;padding:.65rem 1.75rem;border-radius:8px;font-weight:500;transition:background .2s,transform .15s}
+.blog-body .blog-cta a:hover{background:#6a4de0;color:#fff;transform:translateY(-1px)}
+.blog-body table{width:100%;border-collapse:collapse;margin:1.5rem 0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.blog-body th,.blog-body td{padding:.65rem .85rem;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;font-size:.95rem}
+.blog-body th{background:rgba(124,92,255,.08);color:#fff;font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.blog-body tr:last-child td{border-bottom:none}
+.blog-body .blog-back{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06)}
+.blog-body .blog-back a{display:inline-flex;align-items:center;gap:.4rem;color:rgba(255,255,255,.5);text-decoration:none;font-size:.9rem;transition:color .2s}
+.blog-body .blog-back a:hover{color:#7C5CFF}
+.blog-body .blog-back a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ─── Responsive ─── */
 @media(max-width:600px){
-  .blog-hero{padding:4rem 1.25rem 2rem}
+  .blog-hero-wrap{padding:4.5rem 1.25rem 2.5rem}
+  .art-hero{padding:4rem 1.25rem 2rem}
   .blog-body{padding:0 1.25rem 3rem;font-size:1rem}
-  .blog-list{padding:0 1.25rem 3rem}
+  .blog-grid{padding:0 1rem 3rem;gap:1rem}
+  .blog-card{padding:1.25rem 1.15rem}
 }
 </style>
 
@@ -109,25 +141,38 @@
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="shell">
 
-      <div class="blog-hero">
-        <h1>Velorien Blog</h1>
-        <p style="color:rgba(255,255,255,.55);font-size:1.05rem;margin:0">Guides and tips for Dubai small businesses getting online.</p>
+      <div class="blog-hero-wrap">
+        <span class="blog-badge">Velorien Blog</span>
+        <h1>Guides for Dubai<br>Small Businesses</h1>
+        <p class="blog-sub">Pricing breakdowns, industry tips and digital strategy — from a studio that builds websites every day.</p>
       </div>
-      <div class="blog-list">
+      <div class="blog-grid">
         <a class="blog-card" href="/blog/website-cost-dubai-2027/">
+          <span class="card-tag">Pricing</span>
           <h2>Website Cost in Dubai 2027 — Full Breakdown</h2>
           <p>Full 2027 breakdown of website design costs in Dubai. Starter sites from AED 2,099 to premium builds at AED 15,000+. Compare agencies, freelancers and DIY.</p>
-          <span class="blog-card-meta">December 2026 · 8 min read</span>
+          <div class="card-footer">
+            <span class="card-meta">December 2026 · 8 min read</span>
+            <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
         <a class="blog-card" href="/blog/salon-website-dubai/">
+          <span class="card-tag">Industry Guide</span>
           <h2>5 Things Every Salon Website in Dubai Needs</h2>
           <p>The five features every salon and beauty business in Dubai needs on their website: WhatsApp booking, mobile speed, Google Maps, reviews and service menus.</p>
-          <span class="blog-card-meta">December 2026 · 6 min read</span>
+          <div class="card-footer">
+            <span class="card-meta">December 2026 · 6 min read</span>
+            <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
         <a class="blog-card" href="/blog/whatsapp-vs-online-booking-dubai/">
+          <span class="card-tag">Strategy</span>
           <h2>WhatsApp Booking vs Online Booking in Dubai</h2>
           <p>WhatsApp booking vs traditional online booking for Dubai small businesses. Pros, cons and which approach gets more customers for salons, cafes and services.</p>
-          <span class="blog-card-meta">December 2026 · 7 min read</span>
+          <div class="card-footer">
+            <span class="card-meta">December 2026 · 7 min read</span>
+            <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+          </div>
         </a>
       </div>
     </div>
