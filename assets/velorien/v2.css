@@ -155,6 +155,9 @@ body .faq-cta a { color: var(--v-text); border-bottom-color: var(--v-ink); }
 .contact::before, .cta-band .mkx { display: none !important; }
 .contact-link { color: var(--v-text) !important; }
 .contact-icon { border-color: var(--v-line-2) !important; color: var(--v-text) !important; }
+/* Mobile WhatsApp bar: WhatsApp green with the white logo */
+.mobile-cta:not(.mobile-cta--us) .contact-icon { background: #25D366 !important; border-color: #25D366 !important; color: #fff !important; box-shadow: 0 0 16px rgba(37,211,102,.45) !important; }
+.mobile-cta:not(.mobile-cta--us) .contact-icon svg { fill: #fff; }
 .contact-meta, .contact-meta p { color: var(--v-soft) !important; border-color: var(--v-line) !important; }
 .contact-meta h3 { color: var(--v-text) !important; }
 .chips-row span { background: var(--v-card) !important; border-color: var(--v-line) !important; color: var(--v-soft) !important; }
