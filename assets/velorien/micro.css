@@ -36,13 +36,13 @@ html.mx .mx-prog { position: relative; isolation: isolate; overflow: hidden; tra
 html.mx .mx-prog > * { transition: opacity .2s ease; }
 html.mx .mx-prog::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.62); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
 html.mx [dir=rtl] .mx-prog::after, html.mx[dir=rtl] .mx-prog::after { transform-origin: right center; }
-html.mx .mx-prog::before { content: attr(data-mx-sent); position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; font: inherit; letter-spacing: inherit; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .3s cubic-bezier(.23,1,.32,1); pointer-events: none; }
+html.mx .mx-prog::before { content: ""; position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; font: inherit; letter-spacing: inherit; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .3s cubic-bezier(.23,1,.32,1); pointer-events: none; }
 html.mx .mx-prog.mx-run, html.mx .mx-prog.mx-sent { opacity: 1 !important; cursor: progress; color: transparent !important; transform: none !important; }
 html.mx .mx-prog.mx-run > *, html.mx .mx-prog.mx-sent > * { opacity: 0; }
 html.mx .mx-prog.mx-run { clip-path: inset(calc(50% - 5px) 0 calc(50% - 5px) 0 round var(--mx-r, 999px)); }
 html.mx .mx-prog.mx-run::after { animation: mx-fill 8s cubic-bezier(.08,.7,.2,1) forwards; }
 html.mx .mx-prog.mx-run.mx-done::after { animation: none; transform: scaleX(1); transition: transform .35s cubic-bezier(.3,.8,.3,1); }
-html.mx .mx-prog.mx-sent::before { opacity: 1; transform: none; }
+html.mx .mx-prog.mx-sent::before { content: attr(data-mx-sent); opacity: 1; transform: none; }
 html.mx .mx-prog.mx-sent::after { transform: scaleX(0); opacity: 0; }
 @keyframes mx-fill { from { transform: scaleX(0); } to { transform: scaleX(.88); } }
 
