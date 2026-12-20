@@ -223,18 +223,22 @@
         hbvSubmitBtn.classList.add('is-sending');
         hbvSubmitText.textContent = 'Sending…';
         try {
-          const response = await fetch(hbvEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) {
-            let why = '';
-            try { const j = await response.json(); why = (j.errors || []).map((e) => e.message).filter(Boolean).join(' ') || j.error || ''; } catch (e) { /* not JSON */ }
-            const err = new Error(why || ('HTTP ' + response.status));
-            err.status = response.status;
-            throw err;
-          }
+          let mainErr = null;
+          try {
+            const response = await fetch(hbvEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) {
+              let why = '';
+              try { const j = await response.json(); why = (j.errors || []).map((e) => e.message).filter(Boolean).join(' ') || j.error || ''; } catch (e) { /* not JSON */ }
+              mainErr = new Error(why || ('HTTP ' + response.status));
+              mainErr.status = response.status;
+            }
+          } catch (e) { mainErr = e; }
+          /* main route failed: try the backup route (form-backup.js) before showing an error */
+          if (mainErr && !(window.hbvBackupSend && await window.hbvBackupSend(payload))) throw mainErr;
           if (window.hbvTrack) hbvTrack('generate_lead', { service: payload.service || '', care: payload.add_website_care ? 'yes' : 'no', market: 'us' });
           /* let the button finish its fill and show "Sent" before the popup covers it (micro.js; instant if absent or reduced motion) */
           try { if (window.mxSent) await Promise.race([window.mxSent(hbvSubmitBtn), new Promise((r) => setTimeout(r, 3000))]); } catch (e) { /* never block the popup */ }

@@ -14,7 +14,9 @@
           d._subject = 'New inquiry (Arabic page) — ' + d.service; d.language = 'Arabic';
           btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
           fetch('https://formspree.io/f/xqpagojy', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
-            .then(function (r) { if (!r.ok) throw 0; msg.className = 'msg ok'; msg.textContent = 'شكرًا ' + d.name.trim().split(/\s+/)[0] + '، وصلنا طلبك. سنتواصل معك عبر واتساب خلال يوم عمل واحد عادةً.'; f.reset(); if (window.hbvTrack) hbvTrack('generate_lead', { service: d.service, source: 'ar_form' }); })
+            .then(function (r) { return r.ok; }, function () { return false; })
+            .then(function (ok) { return ok || (window.hbvBackupSend ? window.hbvBackupSend(d) : false); })
+            .then(function (ok) { if (!ok) throw 0; msg.className = 'msg ok'; msg.textContent = 'شكرًا ' + d.name.trim().split(/\s+/)[0] + '، وصلنا طلبك. سنتواصل معك عبر واتساب خلال يوم عمل واحد عادةً.'; f.reset(); if (window.hbvTrack) hbvTrack('generate_lead', { service: d.service, source: 'ar_form' }); })
             .catch(function () { msg.className = 'msg err'; msg.innerHTML = 'تعذّر إرسال الطلب. حاول مرة أخرى أو <a href="https://wa.me/971557858540" target="_blank" rel="noopener" style="text-decoration:underline">راسلنا عبر واتساب</a>.'; })
             .finally(function () { btn.disabled = false; btn.textContent = 'أرسل الطلب'; });
         });
