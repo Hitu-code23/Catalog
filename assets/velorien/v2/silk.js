@@ -154,9 +154,13 @@ void main(){
     const k = 1 - Math.pow(0.0025, dt);
     ptr.x += (ptr.tx - ptr.x) * k; ptr.y += (ptr.ty - ptr.y) * k; ptr.s += (ptr.ts - ptr.s) * (1 - Math.pow(0.02, dt));
     draw(t);
-    if (visible && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame);
+    if (visible && !document.hidden && !reduce.matches && !held()) raf = requestAnimationFrame(frame);
   }
-  function start() { if (!raf && visible && !document.hidden && !reduce.matches) { last = 0; raf = requestAnimationFrame(frame); } }
+  // no GPU (software WebGL) or the opening intro still covering the hero: draw one still frame, don't animate
+  const soft = (() => { try { const e = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '')); } catch (e) { return false; } })();
+  const root = document.documentElement;
+  const held = () => soft || root.classList.contains('vl-intro-on');
+  function start() { if (held()) { if (!shown) still(); return; } if (!raf && visible && !document.hidden && !reduce.matches) { last = 0; raf = requestAnimationFrame(frame); } }
   function still() { resize(); draw(t); }
 
   resize();
@@ -164,6 +168,7 @@ void main(){
   new ResizeObserver(() => { resize(); if (reduce.matches || !raf) draw(t); }).observe(canvas);
   if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; start(); }).observe(stage);
   document.addEventListener('visibilitychange', start);
+  if (!soft && root.classList.contains('vl-intro-on')) new MutationObserver((m, o) => { if (!root.classList.contains('vl-intro-on')) { o.disconnect(); start(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   if (reduce.addEventListener) reduce.addEventListener('change', () => (reduce.matches ? still() : start()));
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); cancelAnimationFrame(raf); raf = 0; canvas.classList.remove('is-on'); });
   window.VelorienSilk = { tune, draw: (time, px, py, ps) => { resize(); if (px !== undefined) { ptr.x = px; ptr.y = py; ptr.s = ps; } draw(time); } };
