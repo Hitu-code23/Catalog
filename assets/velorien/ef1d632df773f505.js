@@ -184,19 +184,27 @@
       });
 
       /* ---------- submit ---------- */
+      /* A real person touches the form with trusted key/pointer events; browser autofill (Edge especially)
+         can fill the hidden spam trap, so a filled trap alone must never silently swallow a real enquiry. */
+      let hbvHuman = false;
+      ['pointerdown', 'keydown', 'touchstart'].forEach((t) => hbvForm.addEventListener(t, (e) => { if (e.isTrusted) hbvHuman = true; }, { passive: true }));
       hbvForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (hbvSubmitBtn.disabled) return;
         const bad = Object.keys(RULES).filter((id) => !checkField(id));
         if (bad.length) {
           const firstBad = document.getElementById(bad[0]);
-          (firstBad._vsBtn || firstBad).focus();
+          const badEl = firstBad._vsBtn || firstBad;
+          badEl.focus({ preventScroll: true });
+          (badEl.closest('.hbv-field') || badEl).scrollIntoView({ behavior: hbvReduce ? 'auto' : 'smooth', block: 'center' });
+          toast({ type: 'err', title: bad.length > 1 ? 'Please check the highlighted fields' : 'Please check the highlighted field', text: document.querySelector('#' + bad[0]).closest('.hbv-field').querySelector('.hbv-field-error').textContent, life: 5000 });
           hbvCard.classList.remove('is-shake'); void hbvCard.offsetWidth; hbvCard.classList.add('is-shake');
           return;
         }
 
         const payload = Object.fromEntries(new FormData(hbvForm).entries());
-        if (payload._gotcha) return; /* bot trap */
+        if (payload._gotcha && !hbvHuman) return; /* bot trap: filled by a script, no real key or pointer use */
+        delete payload._gotcha; /* Formspree drops any submission that carries a filled trap */
         payload._subject = 'New enquiry — ' + (payload.service || 'Velorien');
         if (payload.email) payload._replyto = payload.email;
         if (!payload.add_website_care) delete payload.add_website_care;

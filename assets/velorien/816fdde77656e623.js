@@ -2,10 +2,13 @@
       (function () {
         var f = document.getElementById('arForm'); if (!f) return;
         var msg = f.querySelector('.msg'), btn = f.querySelector('button[type="submit"]');
+        var human = false;
+        ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { f.addEventListener(t, function (e) { if (e.isTrusted) human = true; }, { passive: true }); });
         f.addEventListener('submit', function (e) {
           e.preventDefault();
           var d = Object.fromEntries(new FormData(f).entries());
-          if (d._gotcha) return;
+          if (d._gotcha && !human) return;
+          delete d._gotcha;
           var digits = (d.whatsapp || '').replace(/\D/g, '');
           if ((d.name || '').trim().length < 2 || digits.length < 8 || digits.length > 15 || !d.service) { msg.className = 'msg err'; msg.textContent = 'يرجى إدخال الاسم ورقم واتساب صحيح واختيار الخدمة.'; return; }
           d._subject = 'New inquiry (Arabic page) — ' + d.service; d.language = 'Arabic';
