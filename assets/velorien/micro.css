@@ -1,0 +1,66 @@
+/* VELORIEN — micro-interactions (magnetic CTAs, origin-aware menus, gliding pills,
+   squash switches, send-to-progress, skeleton hand-off). Everything sits behind html.mx,
+   which micro.js only adds when the visitor hasn't asked for reduced motion. */
+
+/* 1 — magnetic buttons: the button and its label are moved by micro.js with the
+   individual `translate` property, so existing hover transforms still work. */
+html.mx .mx-mag, html.mx .mx-mag > * { will-change: translate; }
+
+/* 2 — origin-aware menus: micro.js animates the panel from the tapped button. */
+html.mx .topic-panel { transform-origin: var(--mx-ox, 50%) var(--mx-oy, 0); }
+
+/* 3a — Region / menu options: a highlight pill glides between links (mouse only). */
+html.mx .topic-panel.mx-hlp > a { position: relative; z-index: 1; }
+html.mx .topic-panel.mx-hlp > a:hover, html.mx .topic-panel.mx-hlp > a:focus-visible { background: transparent !important; }
+html.mx .mx-hl { position: absolute; z-index: 0; border-radius: 7px; background: var(--v-card, #f5f5f7); pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+html.mx .mx-hl.is-on { opacity: 1; }
+
+/* 3b — price builder plans: the selection outline glides, front edge first. */
+html.mx .pbx-plans.mx-glide { position: relative; }
+html.mx .pbx-plans.mx-glide .pbx-plan input:checked + .pbx-card { border-color: var(--v-line-2, #d3d3da); box-shadow: none; transform: none; }
+html.mx .mx-pill { position: absolute; z-index: 2; border: 1.5px solid var(--v-violet, #6a45e8); border-radius: 12px; box-shadow: 0 0 0 3px rgba(106,69,232,.14), 0 18px 34px -24px rgba(106,69,232,.9); pointer-events: none; }
+
+/* 4 — add-ons become switches whose knob stretches as it slides, then snaps round. */
+html.mx .pbx-opt .pbx-box { position: relative; display: block; width: 40px; height: 24px; border: 0; border-radius: 999px; background: var(--v-line-2, #d3d3da); transition: background .28s ease; }
+html.mx .pbx-opt .pbx-box svg { display: none; }
+html.mx .pbx-opt .pbx-box::before { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(14,14,17,.28); }
+html.mx .pbx-opt input:checked ~ .pbx-box { background: var(--v-violet, #6a45e8); }
+html.mx .pbx-opt input:checked ~ .pbx-box::before { left: 19px; }
+html.mx .pbx-opt .pbx-box.mx-sq-on::before { animation: mx-sq-on .42s cubic-bezier(.3,.7,.2,1); }
+html.mx .pbx-opt .pbx-box.mx-sq-off::before { animation: mx-sq-off .42s cubic-bezier(.3,.7,.2,1); }
+@keyframes mx-sq-on { 0% { left: 3px; width: 18px; } 45% { left: 6px; width: 28px; } 78% { left: 18px; width: 19px; } 100% { left: 19px; width: 18px; } }
+@keyframes mx-sq-off { 0% { left: 19px; width: 18px; } 45% { left: 6px; width: 28px; } 78% { left: 3px; width: 19px; } 100% { left: 3px; width: 18px; } }
+
+/* 5 — send button becomes a progress bar, fills, then morphs into "Sent". */
+html.mx .mx-prog { position: relative; isolation: isolate; overflow: hidden; transition: clip-path .38s cubic-bezier(.65,0,.25,1), opacity .2s ease, transform .22s ease; clip-path: inset(0 0 0 0 round var(--mx-r, 999px)); }
+html.mx .mx-prog > * { transition: opacity .2s ease; }
+html.mx .mx-prog::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255,255,255,.62); transform: scaleX(0); transform-origin: left center; pointer-events: none; }
+html.mx [dir=rtl] .mx-prog::after, html.mx[dir=rtl] .mx-prog::after { transform-origin: right center; }
+html.mx .mx-prog::before { content: attr(data-mx-sent); position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; font: inherit; letter-spacing: inherit; opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .3s cubic-bezier(.23,1,.32,1); pointer-events: none; }
+html.mx .mx-prog.mx-run, html.mx .mx-prog.mx-sent { opacity: 1 !important; cursor: progress; color: transparent !important; transform: none !important; }
+html.mx .mx-prog.mx-run > *, html.mx .mx-prog.mx-sent > * { opacity: 0; }
+html.mx .mx-prog.mx-run { clip-path: inset(calc(50% - 5px) 0 calc(50% - 5px) 0 round var(--mx-r, 999px)); }
+html.mx .mx-prog.mx-run::after { animation: mx-fill 8s cubic-bezier(.08,.7,.2,1) forwards; }
+html.mx .mx-prog.mx-run.mx-done::after { animation: none; transform: scaleX(1); transition: transform .35s cubic-bezier(.3,.8,.3,1); }
+html.mx .mx-prog.mx-sent::before { opacity: 1; transform: none; }
+html.mx .mx-prog.mx-sent::after { transform: scaleX(0); opacity: 0; }
+@keyframes mx-fill { from { transform: scaleX(0); } to { transform: scaleX(.88); } }
+
+/* 6 — skeleton hand-off: the loading shimmer sweeps across and reveals the work. */
+html.mx .vh-case-img.mx-sk { position: relative; }
+html.mx .vh-case-img.mx-sk::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.09) 50%, transparent 62%) 0 0 / 250% 100% no-repeat; animation: mx-shim 1.5s linear infinite; }
+html.mx .vh-case-img.mx-sk img { -webkit-mask-image: linear-gradient(100deg, #000 38%, transparent 62%); mask-image: linear-gradient(100deg, #000 38%, transparent 62%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+html.mx .vh-case-img.mx-in img { animation: mx-reveal .95s cubic-bezier(.6,0,.25,1) forwards; }
+html.mx .vh-case-img.mx-in::after { animation: mx-pass .95s cubic-bezier(.6,0,.25,1) forwards; background-size: 250% 100%; }
+@keyframes mx-shim { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes mx-reveal { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes mx-pass { 0% { background-position: 100% 0; opacity: 1; } 85% { opacity: 1; } 100% { background-position: 0 0; opacity: 0; } }
+
+/* the live-site previews on the work pages: the skeleton is wiped away by its own shine */
+html.mx .work-view.is-loaded .work-skel { opacity: 1; visibility: hidden; transition: visibility 0s linear 1s; -webkit-mask-image: linear-gradient(100deg, transparent 38%, #000 62%); mask-image: linear-gradient(100deg, transparent 38%, #000 62%); -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; animation: mx-wipe .95s cubic-bezier(.6,0,.25,1) forwards; }
+html.mx .work-view.is-loaded .work-skel::after { transform: none; background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.16) 50%, transparent 62%) 0 0 / 250% 100% no-repeat; animation: mx-shim .95s cubic-bezier(.6,0,.25,1) forwards; }
+@keyframes mx-wipe { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.mx .mx-prog, html.mx .mx-prog::after, html.mx .mx-prog::before, html.mx .pbx-opt .pbx-box::before { animation: none !important; transition: none !important; }
+}
