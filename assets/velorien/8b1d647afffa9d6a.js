@@ -222,6 +222,8 @@
           });
           if (!response.ok) throw new Error('Submission failed');
           if (window.hbvTrack) hbvTrack('generate_lead', { service: payload.service || '', care: payload.add_website_care ? 'yes' : 'no', market: 'us' });
+          /* let the button finish its fill and show "Sent" before the popup covers it (micro.js; instant if absent or reduced motion) */
+          try { if (window.mxSent) await Promise.race([window.mxSent(hbvSubmitBtn), new Promise((r) => setTimeout(r, 3000))]); } catch (e) { /* never block the popup */ }
           openModal(payload);
           hbvForm.reset();
           clearValidation();

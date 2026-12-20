@@ -186,14 +186,31 @@
     btn.setAttribute('data-mx-sent', isRtl() ? 'تم الإرسال ✓' : 'Sent ✓');
     var setR = function () { btn.style.setProperty('--mx-r', getComputedStyle(btn).borderTopLeftRadius || '999px'); };
     setR();
-    var ok = false, started = 0, timers = [];
+    var ok = false, started = 0, timers = [], handled = false;
     var clear = function () { timers.forEach(clearTimeout); timers = []; };
+    /* the form calls this on success and waits: bar fills, "Sent" shows ~1s, then its thank-you popup opens */
+    btn._mxSent = function () {
+      if (!btn.classList.contains('mx-run')) return Promise.resolve();
+      handled = true;
+      return new Promise(function (done) {
+        timers.push(setTimeout(function () {
+          btn.classList.add('mx-done');
+          timers.push(setTimeout(function () {
+            btn.classList.remove('mx-run', 'mx-done'); btn.classList.add('mx-sent');
+            timers.push(setTimeout(done, 1000));
+            timers.push(setTimeout(function () { btn.classList.remove('mx-sent'); }, 2600));
+          }, 420));
+        }, Math.max(0, 650 - (Date.now() - started))));
+      });
+    };
     form.addEventListener('reset', function () { if (btn.disabled) ok = true; });
     new MutationObserver(function () {
       if (btn.disabled && !btn.classList.contains('mx-run')) {
-        clear(); setR(); ok = false; started = Date.now();
+        clear(); setR(); ok = false; handled = false; started = Date.now();
         btn.classList.remove('mx-sent', 'mx-done');
         btn.classList.add('mx-run');
+      } else if (!btn.disabled && handled) {
+        handled = false;
       } else if (!btn.disabled && btn.classList.contains('mx-run')) {
         var msg = form.querySelector('.msg');
         var good = ok || !!(msg && msg.classList.contains('ok'));
@@ -209,6 +226,8 @@
       }
     }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
   });
+
+  window.mxSent = function (btn) { return btn && btn._mxSent ? btn._mxSent() : Promise.resolve(); };
 
   /* ---------- 6. skeleton hand-off for work images ---------- */
   $$('.vh-case-img img').forEach(function (img) {
