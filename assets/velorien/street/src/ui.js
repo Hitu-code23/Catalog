@@ -4,7 +4,7 @@
 import {camera,project,ss} from './cam.js';
 (()=>{
  const hero=document.querySelector('.st7');if(!hero)return;const $=(s,r=hero)=>r.querySelector(s),$$=(s,r=hero)=>[...r.querySelectorAll(s)],root=document.documentElement;
- const base=document.currentScript.src,ver=(base.split('?')[1]||''),pin=$('.st7-pin'),canvas=$('.st7-live'),input=$('.st7-name'),shade=$('.st7-shade'),msg=$('.st7-msg'),cta=$('.st7-cta'),days=$$('.st7-days button'),caps=$$('.st7-caps p'),last=document.querySelector('.st7-last'),box=last&&last.querySelector('.st7-scene'),still=$('.st7-still img');
+ const base=document.currentScript.src,ver=(base.split('?')[1]||''),pin=$('.st7-pin'),canvas=$('.st7-live'),input=$('.st7-name'),shade=$('.st7-shade'),msg=$('.st7-msg'),cta=$('.st7-cta'),days=$$('.st7-days button'),caps=$$('.st7-caps p'),last=document.querySelector('.st7-last'),box=last&&last.querySelector('.st7-scene'),still=$('.st7-still img'),xmas=root.classList.contains('xmas'),dir=xmas?'xmas/':'';
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),q=new URLSearchParams(location.search),phone=matchMedia('(pointer: coarse)').matches||innerWidth<760,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let W=1,H=1,top0=0,run=1,sunRun=1,want=0,d=0,wantSun=0,sun=0,wave=0,at='hero',endSeen=false,seen=true,live=null,loading=false,stills=false,raf=0,own='',typing=false,blink=0,act=-1e9,prev=0,capN=-1,dayN=-1;
  // ---- scroll -> day, then sunrise. The last LAP of the stage is where the page slides over the street.
@@ -69,7 +69,7 @@ import {camera,project,ss} from './cam.js';
  function able(){if(q.get('live'))return true;if(q.has('stills')||calm)return false;const c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return false;if(navigator.deviceMemory&&navigator.deviceMemory<=2)return false;
   try{const g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});if(!g)return false;const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)||''),ok=!!g.getExtension('EXT_color_buffer_float')||!!g.getExtension('EXT_color_buffer_half_float');const l=g.getExtension('WEBGL_lose_context');l&&l.loseContext();return ok&&!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);}catch(e){return false;}}
  async function load(){if(loading)return;loading=true;if(!able())return toStills();
-  try{const url=new URL('scene.js'+(ver?'?'+ver:''),base).href,pre=document.createElement('link');pre.rel='modulepreload';pre.href=url;document.head.append(pre);
+  try{const url=new URL(dir+'scene.js'+(ver?'?'+ver:''),base).href,pre=document.createElement('link');pre.rel='modulepreload';pre.href=url;document.head.append(pre);
    // download during the opening intro, build after it, so the intro never stutters
    if(root.classList.contains('vl-intro-on'))await new Promise(r=>{const o=new MutationObserver(()=>{if(!root.classList.contains('vl-intro-on')){o.disconnect();setTimeout(r,150);}});o.observe(root,{attributes:true,attributeFilter:['class']});});
    const[m]=await Promise.all([import(url),document.fonts?document.fonts.load('600 40px Kanit').catch(()=>{}):0]);const l=await m.start({canvas,phone,force:q.get('live'),onfail:toStills});if(!l)return;live=l;shown='';apply();sign(performance.now());live.frame(performance.now()+99,d,true);hero.classList.add('is-live');canvas.classList.add('on');settle();window.__st7=live;wake();}
@@ -79,8 +79,10 @@ import {camera,project,ss} from './cam.js';
   if(nav&&!into.children.length)nav.querySelectorAll('details').forEach(t=>{const s=document.createElement('section'),h=document.createElement('h3');h.textContent=t.querySelector('summary').textContent;s.append(h);t.querySelectorAll('a').forEach(a=>{const c=a.cloneNode(true);c.removeAttribute('id');s.append(c);});into.append(s);});
   mb.addEventListener('click',()=>{menu.showModal();mb.setAttribute('aria-expanded','true');});menu.addEventListener('close',()=>mb.setAttribute('aria-expanded','false'));
   // fetch the menu's pictures a few seconds in, or as soon as a finger or pointer reaches the button, so it opens with the street already there
-  let got=0;const pics=()=>{if(got++)return;const small=matchMedia('(max-width:760px),(max-aspect-ratio:95/100) and (max-width:900px)').matches;for(const n of['bulbs',small?'menu-phone':'menu'])new Image().src='/assets/velorien/street/'+n+'.webp';};
+  let got=0;const pics=()=>{if(got++)return;const small=matchMedia('(max-width:760px),(max-aspect-ratio:95/100) and (max-width:900px)').matches;for(const n of['bulbs',small?'menu-phone':'menu'])new Image().src='/assets/velorien/street/'+dir+n+'.webp';};
   for(const e of['pointerenter','touchstart','focus'])mb.addEventListener(e,pics,{once:true,passive:true});setTimeout(pics,6000);
  menu.addEventListener('click',e=>{if(e.target.closest('.st7-x')||e.target.closest('a'))menu.close();});}
+ // ---- Christmas: the pictures, the scene and a small extra file come from street/xmas/ while <html> has the class "xmas" (date at the top of index.html)
+ if(xmas){if(box)box.querySelectorAll('.st7-still source,.st7-still img').forEach(e=>{const a=e.srcset?'srcset':'src';e.setAttribute(a,e.getAttribute(a).replace('/street/','/street/xmas/'));});import(new URL('xmas/page.js'+(ver?'?'+ver:''),base).href).then(m=>m.start({pin,box,menu,calm,get:()=>({at,d,sun,live})})).catch(()=>{});}
  measure();want=d=day();wantSun=sun=sunAt();scrolled();text();place(true);if(document.fonts)document.fonts.ready.then(()=>place(true));
 })();

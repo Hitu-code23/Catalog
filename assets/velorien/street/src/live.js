@@ -1,6 +1,6 @@
 // Runs the street in real time. It starts at the screen's full resolution and only steps down when frames really drop,
 // because timing a graphics chip in advance is misleading: chips slow themselves down whenever they have little to do.
-import {create} from './engine.js';
+import {create} from './engine.js';import {hit,took} from './xmas.js';
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
 export async function start({canvas,phone,force,onfail}){
  const E=create(canvas,{shadow:phone?1024:2048}),st={lx:0,ly:0,on:0,ping:0,peek:0,px:0,py:0},want={lx:0,ly:0,on:0,peek:0,px:0,py:0};
@@ -25,8 +25,8 @@ export async function start({canvas,phone,force,onfail}){
   if(ms>17){move=pick(15);rest=Math.max(move,pick(25));}fit();}
  else if(+force>1){move=rest=+force;size(rest);}
  const reset=()=>{ema=0;n=0;since=0;};
- return{st:want,fit,ping(){st.ping=1;},name:(s,c)=>E.name(s,c),word:o=>E.word(o),get info(){return{w:E.w,h:E.h,out:[ow,oh],tier:E.tier,mode,move:Math.round(move/1e3),rest:Math.round(rest/1e3),ema:+ema.toFixed(1),beat:+beat.toFixed(1),check:+ms.toFixed(1),pageSlow:blame>0};},stop:fail,
-  frame(now,d,moving){if(dead)return false;const gap=now-last;if(gap<(moving||st.ping>.02?10.4:30))return false;last=now;const dt=cl(gap/1000,.001,.1);t+=dt;
+ return{...(XMAS?{toss(){if(t-(st.toss??-9)>1.3)st.toss=t;}}:{}),st:want,fit,ping(){st.ping=1;},name:(s,c)=>E.name(s,c),word:o=>E.word(o),get info(){return{w:E.w,h:E.h,out:[ow,oh],tier:E.tier,mode,move:Math.round(move/1e3),rest:Math.round(rest/1e3),ema:+ema.toFixed(1),beat:+beat.toFixed(1),check:+ms.toFixed(1),pageSlow:blame>0};},stop:fail,
+  frame(now,d,moving){if(dead)return false;const gap=now-last;const fast=XMAS&&t-(st.toss??-9)<1.1;if(gap<(moving||fast||st.ping>.02?10.4:30))return false;last=now;const dt=cl(gap/1000,.001,.1);t+=dt;
    const k=1-Math.exp(-dt*6);for(const q of['lx','ly','on','peek'])st[q]+=(want[q]-st[q])*k;const k2=1-Math.exp(-dt*2.6);st.px+=(want.px-st.px)*k2;st.py+=(want.py-st.py)*k2;st.ping*=Math.exp(-dt*2.4);
    if(!force){
     if(moving){calm=0;if(mode!=='move'){mode='move';if(move!==rest)size(move);reset();}}
@@ -39,4 +39,4 @@ export async function start({canvas,phone,force,onfail}){
       else if(blame<=0){const a=mode==='rest'?rest:move;if(a>MIN*1.02){cut=cut&&ema>cut.ema*.88?{...cut,n:cut.n+1}:{ema,move,rest,cap,mode,n:1};if(mode==='rest'){rest=Math.max(MIN,rest*.7);move=Math.min(move,rest);}else{cap=move*.92;move=Math.max(MIN,move*.68);}size(mode==='rest'?rest:move);reset();}else if(ema>70&&++slow>4)return fail(),false;else reset();}}
      else if(since>900&&ema<=lim){if(cut&&cut.mode===mode)cut=null;if(mode==='move'&&ema<Math.max(18.5,beat*1.1)&&move<Math.min(cap,full())*.95)room=true;since=0;}}
     else if(gap>=250)reset();}
-   st.dawn=want.dawn||0;st.wave=want.wave||0;st.place=want.place;E.draw(d,t,st,{moving});return true;}};}
+   st.dawn=want.dawn||0;st.wave=want.wave||0;st.place=want.place;E.draw(d,t,st,{moving:moving||fast});if(XMAS&&hit){took();want.onhit&&want.onhit();}return true;}};}

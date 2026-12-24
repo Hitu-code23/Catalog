@@ -1,8 +1,8 @@
-import * as T from 'three';import {G,NOISE,FOG} from './mat.js';import {V} from './robot.js';import {S,Z,R,puffs,neon,phone,skyBake,mergeStatic} from './scene.js';import {camera,ss} from './cam.js';
+import * as T from 'three';import {G,NOISE,FOG} from './mat.js';import {V} from './robot.js';import {S,ST,Z,R,puffs,neon,phone,skyBake,mergeStatic} from './scene.js';import {camera,ss} from './cam.js';import * as X from './xmas.js';
 const L=T.MathUtils.lerp,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const back=x=>{x=cl(x);const c=1.55;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const flick=(a,b,d)=>{const x=(d-a)/(b-a);if(x<=0)return 0;if(x>=1)return 1;return x<.10?.85:x<.2?.05:x<.30?.6:x<.42?0:x<.55?1:x<.63?.25:.95;};
-mergeStatic();neon.rotation.y=.33;const nY=neon.position.y,Q=new T.Quaternion(),B=new T.Matrix4(),E=new T.Euler();
+if(XMAS)X.build(S,ST,R,Z);mergeStatic();neon.rotation.y=.33;const nY=neon.position.y,Q=new T.Quaternion(),B=new T.Matrix4(),E=new T.Euler();
 const BASE={uP0C:G.uP0C.value.clone(),uP1C:G.uP1C.value.clone(),uP2C:G.uP2C.value.clone(),uP3C:G.uP3C.value.clone()},pw=(m,v)=>{m.uniforms.uPw.value=v;};
 let cur={lx:0,ly:0,on:0};
 /* everything on the street is a function of the day (0..7), so scrolling back simply undoes it */
@@ -36,6 +36,7 @@ function pose(d,t,st,cam){
  Z.lan.rotation.z=.03*Math.sin(t*1.5);G.uFire.value=L(.03,.95+.10*Math.sin(t*11)+.07*Math.sin(t*17.3),fire);R.updateMatrixWorld(true);R.fd.getWorldPosition(G.uP0.value).add(V(.02,0,.14));G.uP1.value.set(-.40,2.06,.92);neon.updateMatrixWorld(true);neon.getWorldPosition(G.uP2.value).add(V(.35,.05,.75));G.uP3.value.copy(pp).addScaledVector(n,.10);
  const sp=new T.Vector3(0,.075,.40).applyMatrix4(R.head.matrixWorld),k2=ss(4.7,5.3,d),em=[[sp,6,.20,.26*steam,.8,V(-.05,0,.05)],[V(.10,1.12,.15),5,.16,.26*k2,.8,V(0,0,0)],[V(-.10,1.12,.19),5,.16,.26*k2,.8,V(0,0,0)],[V(.42,1.30,-.12),6,.26,.34*steam,.9,V(0,0,0)]];let k=0;
  for(const[p,m_,sz,op,h,v]of em)for(let i=0;i<m_;i++){const u=((t*.36+i/m_+k*.13)%1+1)%1,m=puffs[k++];m.visible=op>.004;if(!m.visible)continue;m.position.set(p.x+v.x*u*2+.05*Math.sin(u*6+i*2.1)*u+.06*u*u,p.y+u*h*.62,p.z+v.z*u*2);m.scale.setScalar(sz*(.13+u*.9));const q=m.material.uniforms;q.o.value=op*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.02)),1.2)*(1-u*.5);q.s.value=i*3.7+u*1.2+k;q.k.value.setRGB(.42,.32,.72);}
+ if(XMAS)X.pose(d,t,st,cam,R);
 }
 const TIERS={max:{AO:12,VOL:18,DOF:64,SEC:8,RI:3},hi:{AO:8,VOL:9,DOF:44,SEC:8,RI:3},lo:{AO:0,VOL:0,DOF:16,SEC:4,RI:2}};
 export function create(canvas,{shadow=2048,mark}={}){const at=mark||(()=>{});
@@ -96,7 +97,7 @@ void main(){vec3 c=edge(u)+TX(b,u).rgb*1.05;c=pow(clamp(tm(c),0.,1.),vec3(1./2.2
    cu.tC.value=gb.textures[0];cu.tN.value=gb.textures[1];cu.tD.value=gb.depthTexture;cu.iVP.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert();cu.vM.value.copy(cam.matrixWorldInverse);cu.cp.value.copy(cam.position);q.comp.blendAlpha=first?1:(n>1?1/(i+1):moving?.72:.28);at('comp');go(q.comp,hist);first=false;}
   du.t.value=hist.texture;du.fo.value=cam.position.distanceTo(R.position)*1.0;du.ap.value=1.3;at('dof');go(q.dof,ra);ku.t.value=ra.texture;at('paint');go(q.kuw,rb);at('glow');
   brt.uniforms.t.value=rb.texture;go(brt,b0);for(let i=0;i<2;i++){const r=i?6.6:2;blr.uniforms.t.value=b0.texture;blr.uniforms.d.value.set(r*4*SC.value/W,0);go(blr,b1);blr.uniforms.t.value=b1.texture;blr.uniforms.d.value.set(0,r*4*SC.value/H);go(blr,b0);}
-  at('final');fin.uniforms.t.value=rb.texture;fin.uniforms.b.value=b0.texture;fin.uniforms.uVg.value=L(.62,.24,st.dawn||0);fin.uniforms.uDs.value=L(.80,1,ss(.8,2.4,d));go(fin,null);at('');}
- async function warm(){setTier(tier||'hi');for(const o of[Z.roof,Z.sign,Z.stove,Z.gar,neon,phone,...Z.pop,...puffs])o.visible=true;await Rn.compileAsync(S,cam);const l=[...Object.values(M_[tier]),brt,blr,fin];for(const m of l){qm.material=m;await Rn.compileAsync(qs,qc);}qm.material=fin;await Rn.compileAsync(skyBake,skc);}
+  at('final');fin.uniforms.t.value=rb.texture;fin.uniforms.b.value=b0.texture;fin.uniforms.uVg.value=L(.62,.24,st.dawn||0);fin.uniforms.uDs.value=L(.80,1,ss(.8,2.4,d));go(fin,null);if(XMAS)X.flakes(Rn,cam,gb,as);at('');}
+ async function warm(){setTier(tier||'hi');for(const o of[Z.roof,Z.sign,Z.stove,Z.gar,neon,phone,...Z.pop,...puffs])o.visible=true;if(XMAS)await X.warm(Rn,cam);await Rn.compileAsync(S,cam);const l=[...Object.values(M_[tier]),brt,blr,fin];for(const m of l){qm.material=m;await Rn.compileAsync(qs,qc);}qm.material=fin;await Rn.compileAsync(skyBake,skc);}
  return{draw,size,setTier,warm,get tier(){return tier;},get w(){return W;},get h(){return H;},name:(s,c)=>Z.name(s,c),word:o=>Z.word(o),set max(v){MX=v;},out,set sc(v){SC.value=v;SO.value=v;},renderer:Rn,dispose(){Rn.dispose();Rn.forceContextLoss&&Rn.forceContextLoss();}};}
 export {camera};export {start} from './live.js';

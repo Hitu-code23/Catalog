@@ -4,6 +4,7 @@ export const G={uDawn:{value:0},uNz:{value:nz},uSkyT:{value:null},uSkyT2:{value:
  uSunC:{value:new T.Color(.50,.35,1.10)},uSkyA:{value:new T.Color(.070,.064,.155)},uGndA:{value:new T.Color(.056,.038,.060)},uFogC:{value:new T.Color(.016,.013,.045)},uFogW:{value:new T.Color(.10,.055,.23)},uFogD:{value:.034},
  uP0:{value:new T.Vector3()},uP0C:{value:new T.Color(2.4,.95,.22)},uP1:{value:new T.Vector3(0,-9,0)},uP1C:{value:new T.Color(4.2,2.15,.76)},
  uP2:{value:new T.Vector3()},uP2C:{value:new T.Color(1.5,.85,3.6)},uP3:{value:new T.Vector3()},uP3C:{value:new T.Color(2.6,2.3,4.2)},uLook:{value:new T.Vector2()},uOpen:{value:1},uFire:{value:1},uJit:{value:new T.Vector2()}};
+if(XMAS){G.uSnow={value:0};G.uTw={value:new T.Vector3(.17,1,.0175)};}
 export const NOISE=`
 uniform sampler2D uNz;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -138,8 +139,20 @@ void main(){
  o0=vec4(c,1.);o1=vec4(N,edgeId);
 #endif
 }`;
+// the Christmas build paints snow on whatever faces up, colours the string lights, and moves the tall tower into view with a star on it
+function snowy(s){const r=(a,b)=>{if(s.split(a).length!==2)throw Error('snowy: '+a);s=s.replace(a,()=>b);};
+ r('uniform float uDawn;','uniform float uDawn,uSnow,uSnK;uniform vec3 uTw;');
+ r('float x=(az-.17)*1.0;','float x=az-uTw.x;');r('ax<.024?.12:0.;float m=','ax<.024?.12:0.;tp*=uTw.y;float m=');r('abs(d.y-.468)','abs(d.y-.468*uTw.y)');
+ r('step(ax,.002);c=mix(c,bc,m);}',`step(ax,.002);c=mix(c,bc,m);
+  vec2 q=vec2(x,d.y-.47*uTw.y-uTw.z*.62)/uTw.z;float r=length(q),a=abs(mod(atan(q.x,q.y)+.62832,1.25664)-.62832);vec2 p=r*vec2(cos(a),sin(a));float s=smoothstep(-.05,.05,-.66*p.y-.247*(p.x-1.));c+=vec3(1.1,.62,.22)*exp(-r*r*.42)*.55*(1.-.6*uDawn);c=mix(c,mix(vec3(2.7,1.75,.62),vec3(1.7,1.0,.30),uDawn),s);}`);
+ r('float on=clamp((uPw*1.12-vI)*9.,0.,1.);emc=uCol*em*','float on=clamp((uPw*1.12-vI)*9.,0.,1.);vec3 kc=uCol;if(uCount>0.){float q=mod(floor(vI*uCount+.5),3.);kc=(q<.5?vec3(1.,.075,.05):q<1.5?vec3(.05,.80,.13):vec3(1.,.50,.10))*(.62+.46*smoothstep(.2,.8,.5+.5*sin(uTime*1.7+q*2.1)));}emc=kc*em*');
+ r(' float sh=shadow(vW,N);',`#if !defined(GRASS)&&!defined(LEAF)
+ if(uKind==15){base=mix(uCol,uCol2,smoothstep(.40,.72,n1)*.55)*(.92+.16*br);emc=uCol*uEm+vec3(.55,.55,.75)*step(.988,h3(floor(O*70.)))*.35;}
+ else if(uSnow>0.&&uSnK>0.&&N.y>.34&&(uKind<4||uKind==7)){float g=fb(vW*vec3(1.7,2.6,1.7)+4.)*.72+ns(vW*9.)*.28,th=mix(.80,uKind==3?.30:.16,uSnow);float k=smoothstep(th,th+.085,g+(N.y-.75)*.35)*smoothstep(.34,.62,N.y)*uSnK;base=mix(base,(uKind==3?vec3(.235,.25,.345):vec3(.60,.64,.80))*(.80+.4*n1),k);gloss*=1.-k;if(k>.5&&edgeId>0.)edgeId=uId;}
+#endif
+ float sh=shadow(vW,N);`);return s;}
 export function mat(o={}){
  const u={...G};const d=(k,v)=>u[k]={value:v};
- d('uCol',new T.Color(o.c??'#888').convertSRGBToLinear?new T.Color(o.c??'#888'):0);d('uCol2',new T.Color(o.c2??'#4a3a30'));d('uKind',o.kind??0);d('uWear',o.wear??0);d('uGloss',o.gloss??0);d('uId',o.id??.5);d('uEm',o.em??0);d('uAlpha',o.alpha??1);d('uScale',o.scale??1);d('uMap',o.map??null);d('uScale0',o.s0??1);d('uPw',o.pw??1);d('uCount',o.count??0);
- return new T.ShaderMaterial({glslVersion:T.GLSL3,uniforms:u,vertexShader:VS,fragmentShader:FS.replace('uniform vec2 uLook;','uniform vec2 uLook;uniform float uScale0;'),defines:o.def??{},side:o.side??T.FrontSide,transparent:!!o.transp,depthWrite:!o.transp,blending:T.CustomBlending,blendSrc:o.transp?T.SrcAlphaFactor:T.OneFactor,blendDst:o.transp?T.OneMinusSrcAlphaFactor:T.ZeroFactor,blendEquation:T.AddEquation});
+ d('uCol',new T.Color(o.c??'#888').convertSRGBToLinear?new T.Color(o.c??'#888'):0);d('uCol2',new T.Color(o.c2??'#4a3a30'));d('uKind',o.kind??0);d('uWear',o.wear??0);d('uGloss',o.gloss??0);d('uId',o.id??.5);d('uEm',o.em??0);d('uAlpha',o.alpha??1);d('uScale',o.scale??1);d('uMap',o.map??null);d('uScale0',o.s0??1);d('uPw',o.pw??1);d('uCount',o.count??0);if(XMAS)d('uSnK',o.snk??1);
+ return new T.ShaderMaterial({glslVersion:T.GLSL3,uniforms:u,vertexShader:VS,fragmentShader:(XMAS?snowy(FS):FS).replace('uniform vec2 uLook;','uniform vec2 uLook;uniform float uScale0;'),defines:o.def??{},side:o.side??T.FrontSide,transparent:!!o.transp,depthWrite:!o.transp,blending:T.CustomBlending,blendSrc:o.transp?T.SrcAlphaFactor:T.OneFactor,blendDst:o.transp?T.OneMinusSrcAlphaFactor:T.ZeroFactor,blendEquation:T.AddEquation});
 }

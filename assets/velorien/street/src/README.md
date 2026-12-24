@@ -16,8 +16,18 @@ There is one 3D canvas: `ui.js` moves it from the hero to the ending when the vi
 Rebuild:
 
     npm install three@0.188 esbuild
-    npx esbuild engine.js --bundle --minify --format=esm --target=es2020 --outfile=../scene.js
+    npx esbuild engine.js --bundle --minify --format=esm --target=es2020 --define:XMAS=false --outfile=../scene.js
     npx esbuild ui.js --bundle --minify --format=iife --target=es2020 --outfile=../street.js
+
+Christmas version (everything it loads is in `../xmas/`):
+
+    npx esbuild engine.js --bundle --minify --format=esm --target=es2020 --define:XMAS=true --outfile=../xmas/scene.js
+    npx esbuild xmas-page.js --bundle --minify --format=esm --target=es2020 --outfile=../xmas/page.js
+
+- `xmas.js`: snow, snowman, Santa hat, the snowball. `xmas-page.js`: tapping the snowman, the splat, snow in the menu
+- It is on until midnight before 2 January 2027 (Dubai). The date is in the small script at the top of `/index.html` (`Date.UTC(2027,0,1,20)`)
+- To bring it back next December, put this in its place: `new Date().getUTCMonth()===11` (all of December, every year)
+- `?xmas` forces it on and `?noxmas` forces it off, on any date
 
 After a change, raise the `?v=` number on `street.css`, `day.css` or `street.js` in `/index.html`.
 Add `?stills` to the address to see the picture-only version.
