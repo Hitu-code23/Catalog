@@ -35,7 +35,7 @@ function pose(d,t,st,cam){
  for(const[p,m_,sz,op,h,v]of em)for(let i=0;i<m_;i++){const u=((t*.36+i/m_+k*.13)%1+1)%1,m=puffs[k++];m.visible=op>.004;if(!m.visible)continue;m.position.set(p.x+v.x*u*2+.05*Math.sin(u*6+i*2.1)*u+.06*u*u,p.y+u*h*.62,p.z+v.z*u*2);m.scale.setScalar(sz*(.13+u*.9));const q=m.material.uniforms;q.o.value=op*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.02)),1.2)*(1-u*.5);q.s.value=i*3.7+u*1.2+k;q.k.value.setRGB(.42,.32,.72);}
 }
 const TIERS={max:{AO:12,VOL:18,DOF:64,SEC:8,RI:3},hi:{AO:7,VOL:7,DOF:30,SEC:8,RI:2},lo:{AO:0,VOL:0,DOF:16,SEC:4,RI:2}};
-export function create(canvas,{shadow=2048}={}){
+export function create(canvas,{shadow=2048,mark}={}){const at=mark||(()=>{});
  const Rn=new T.WebGLRenderer({canvas,antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance',preserveDrawingBuffer:!!window.__st7keep});Rn.setPixelRatio(1);Rn.autoClear=false;Rn.outputColorSpace=T.LinearSRGBColorSpace;Rn.debug.checkShaderErrors=!!window.__st7keep;
  const hf={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false};let W=0,H=0,gb,hist,ra,rb,b0,b1,sky,first=true,tier='',M_={},shN=0;
  const sh=new T.WebGLRenderTarget(shadow,shadow,{count:2});sh.depthTexture=new T.DepthTexture(shadow,shadow,T.UnsignedIntType);sh.depthTexture.minFilter=sh.depthTexture.magFilter=T.NearestFilter;G.uSh.value=sh.depthTexture;
@@ -87,12 +87,12 @@ void main(){vec3 c=edge(u)+TX(b,u).rgb*1.05;c=pow(clamp(tm(c),0.,1.),vec3(1./2.2
  const nosh=[];S.traverse(m=>{if(m.noShadow)nosh.push(m);});
  function draw(d,t,st,{n=1,moving=false}={}){const as=W/H,c=camera(as,d),q=M_[tier];cam.fov=c.f;cam.aspect=as;
   for(let i=0;i<n;i++){cam.position.set(c.p[0]+(st.px||0)*.075,c.p[1]-(st.py||0)*.035,c.p[2]);cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);pose(d,t+i*.012,st,c);bake(camera(as,7));
-   if(first||n>1||shN++%(moving?2:3)===0){nosh.forEach(m=>m.visible=false);G.uPass.value=1;const k=G.uSh.value;G.uSh.value=null;Rn.setRenderTarget(sh);Rn.clear();Rn.render(S,sc);G.uSh.value=k;G.uPass.value=0;nosh.forEach(m=>m.visible=true);}
-   const jj=j[fn++%4];G.uJit.value.set(jj[0]*2/W,jj[1]*2/H);Rn.setRenderTarget(gb);Rn.setClearColor(0,0);Rn.clear();Rn.render(S,cam);
-   cu.tC.value=gb.textures[0];cu.tN.value=gb.textures[1];cu.tD.value=gb.depthTexture;cu.iVP.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert();cu.vM.value.copy(cam.matrixWorldInverse);cu.cp.value.copy(cam.position);q.comp.blendAlpha=first?1:(n>1?1/(i+1):moving?.75:.42);go(q.comp,hist);first=false;}
-  du.t.value=hist.texture;du.fo.value=cam.position.distanceTo(R.position)*1.0;du.ap.value=1.3;go(q.dof,ra);ku.t.value=ra.texture;go(q.kuw,rb);
+   if(first||n>1||shN++%(moving?2:3)===0){at('shadow');nosh.forEach(m=>m.visible=false);G.uPass.value=1;const k=G.uSh.value;G.uSh.value=null;Rn.setRenderTarget(sh);Rn.clear();Rn.render(S,sc);G.uSh.value=k;G.uPass.value=0;nosh.forEach(m=>m.visible=true);}
+   at('scene');const jj=j[fn++%4];G.uJit.value.set(jj[0]*2/W,jj[1]*2/H);Rn.setRenderTarget(gb);Rn.setClearColor(0,0);Rn.clear();Rn.render(S,cam);
+   cu.tC.value=gb.textures[0];cu.tN.value=gb.textures[1];cu.tD.value=gb.depthTexture;cu.iVP.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert();cu.vM.value.copy(cam.matrixWorldInverse);cu.cp.value.copy(cam.position);q.comp.blendAlpha=first?1:(n>1?1/(i+1):moving?.75:.42);at('comp');go(q.comp,hist);first=false;}
+  du.t.value=hist.texture;du.fo.value=cam.position.distanceTo(R.position)*1.0;du.ap.value=1.3;at('dof');go(q.dof,ra);ku.t.value=ra.texture;at('paint');go(q.kuw,rb);at('glow');
   brt.uniforms.t.value=rb.texture;go(brt,b0);for(let i=0;i<2;i++){const r=i?6.6:2;blr.uniforms.t.value=b0.texture;blr.uniforms.d.value.set(r*4*SC.value/W,0);go(blr,b1);blr.uniforms.t.value=b1.texture;blr.uniforms.d.value.set(0,r*4*SC.value/H);go(blr,b0);}
-  fin.uniforms.t.value=rb.texture;fin.uniforms.b.value=b0.texture;fin.uniforms.uDs.value=L(.80,1,ss(.8,2.4,d));go(fin,null);}
+  at('final');fin.uniforms.t.value=rb.texture;fin.uniforms.b.value=b0.texture;fin.uniforms.uDs.value=L(.80,1,ss(.8,2.4,d));go(fin,null);at('');}
  async function warm(){setTier(tier||'hi');for(const o of[Z.roof,Z.sign,Z.stove,Z.gar,neon,phone,...Z.pop,...puffs])o.visible=true;await Rn.compileAsync(S,cam);const l=[...Object.values(M_[tier]),brt,blr,fin];for(const m of l){qm.material=m;await Rn.compileAsync(qs,qc);}qm.material=fin;await Rn.compileAsync(skyBake,skc);}
  return{draw,size,setTier,warm,get tier(){return tier;},get w(){return W;},get h(){return H;},name:(s,c)=>Z.name(s,c),word:o=>Z.word(o),set max(v){MX=v;},out,set sc(v){SC.value=v;SO.value=v;},renderer:Rn,dispose(){Rn.dispose();Rn.forceContextLoss&&Rn.forceContextLoss();}};}
 export {camera};export {start} from './live.js';
