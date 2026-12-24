@@ -15,16 +15,16 @@ import {camera,project,ss} from './cam.js';
  // ---- things pinned to the 3D: the sign you can type on, the message, the robot
  let robot=[0,0,1];
  function place(force){if(force&&box){const w=box.clientWidth,h=box.clientHeight,as=w/h,c=camera(as,7,'end');let dx=0;if(c.kind==='end'&&as<1.62){const k=[0,1.9,.4],r=project(camera(2.4,7,'end'),2.4,k)[0];dx=(project(c,as,k)[0]-(.5+(r-.5)*2.4/as))*w;}box.style.setProperty('--dx',dx.toFixed(1)+'px');}
-  if(at==='end'){const w=box.clientWidth,h=box.clientHeight,c=camera(w/h,7,'end'),P=q=>project(c,w/h,q),a=P([-.06,1.55,.1]),b=P([-.06,1.10,.1]);robot=[a[0]*w,a[1]*h,(b[1]-a[1])*h];if(!force)return;}
+  if(at==='end'){const w=box.clientWidth,h=box.clientHeight,c=camera(w/h,7,'end'),P=q=>project(c,w/h,q),a=P([-.48,1.73,-.45]),b=P([-.48,1.28,-.45]);robot=[a[0]*w,a[1]*h,(b[1]-a[1])*h];if(!force)return;}
   const as=W/H,c=camera(as,d),P=q=>project(c,as,q);const sy=2.76-(c.ss<1?.045:0),a=P([c.sx-1.16*c.ss,sy+.25*c.ss,.66]),b=P([c.sx+1.16*c.ss,sy-.25*c.ss,.66]);
   input.style.cssText=`left:${a[0]*W}px;top:${a[1]*H}px;width:${(b[0]-a[0])*W}px;height:${(b[1]-a[1])*H}px`;
   const m=P(c.kind==='mob'?[.18,1.80,.2]:[.24,1.80,.2]);msg.style.transform=`translate(${Math.min(m[0]*W,W-msg.offsetWidth-14)}px,${m[1]*H}px)`;
-  const h=P([-.06,1.55,.1]),h2=P([-.06,1.10,.1]);if(at==='hero')robot=[h[0]*W,h[1]*H,(h2[1]-h[1])*H];
+  const h=P([-.48,1.73,-.45]),h2=P([-.48,1.28,-.45]);if(at==='hero')robot=[h[0]*W,h[1]*H,(h2[1]-h[1])*H];
   if(force){let dx=0;if(c.kind==='desk'&&as<1.55){const k=[0,1.5,0],r=project(camera(2.4,d),2.4,k)[0];dx=(P(k)[0]-(.5+(r-.5)*2.4/as))*W;}hero.style.setProperty('--dx',dx.toFixed(1)+'px');}}
  const onBot=(x,y)=>Math.abs(x-robot[0])<robot[2]*.55&&y>robot[1]-robot[2]*.75&&y<robot[1]+robot[2]*1.5;
  // ---- the sign
- const DEF='YOUR NAME';let shown='';
- function sign(now){if(!live)return;const c=typing?((now-blink)%1060<620):(!own&&d>2.98&&d<5.4&&now%1300<760);const s=typing?own:(own||DEF),k=s+(c?'|':'');if(k===shown)return;shown=k;live.name(s.toUpperCase(),c);act=now;}
+ const DEF='YOUR NAME';let shown='',extra=null;
+ function sign(now){if(!live)return;const x=!own&&!typing&&extra?extra.sign(now):'',c=typing?((now-blink)%1060<620):(!own&&!x&&d>2.98&&d<5.4&&now%1300<760);const s=typing?own:(own||x||DEF),k=s+(c?'|':'');if(k===shown)return;shown=k;live.name(s.toUpperCase(),c);act=now;}
  function apply(){const n=own.trim();cta.href='https://wa.me/971557858540?text='+encodeURIComponent(n?`Hi Velorien, I'd like to open my shop online. The name on my sign is "${n}". What do you need from me?`:`Hi Velorien, I'd like to open my shop online. What do you need from me?`);if(live)live.word(!!n);
   if(last){const n=live?own.trim():'',h=last.querySelector('h2'),p=last.querySelector('.st7-lp'),w=last.querySelector('a[href*="wa.me"]');h.textContent='';h.append(n?'Let’s open':'Let’s build',document.createElement('br'),n?n+'.':'your website.');h.classList.toggle('is-long',n.length>11);p.textContent=n?p.dataset.named:p.dataset.plain;if(w)w.href=cta.href;}
   try{sessionStorage.setItem('vl-shop',n);}catch(e){}}
@@ -49,7 +49,7 @@ import {camera,project,ss} from './cam.js';
  function tick(now){raf=0;const dt=cl((now-prev)/1000,.001,.1);prev=now;const w=want,diff=w-d;if(Math.abs(diff)>.0008)d+=diff*(1-Math.exp(-dt*(calm?60:7.5)));else d=w;
   const sd=wantSun-sun;if(Math.abs(sd)>.0015)sun+=sd*(1-Math.exp(-dt*(calm?60:7)));else sun=wantSun;const wt=at==='end'&&endSeen?1:0;wave+=(wt-wave)*(1-Math.exp(-dt*3.2));
   const moving=at==='hero'?Math.abs(w-d)>.004||Math.abs(sd)>.004:Math.abs(wt-wave)>.02;
-  if(moving||dayN<0){place();text();}else text();sign(now);messages(now);
+  if(moving||dayN<0){place();text();}else text();sign(now);messages(now);if(extra&&live)extra.tick(now);
   if(live){const s=live.st;s.place=at;s.dawn=at==='hero'?sun:0;s.wave=at==='end'?wave:0;if(at==='end'){if(now-act>2600){s.on=1;s.lx=-.05;s.ly=.06;}}else if(now-act>2600)s.on=sun>.5?(s.lx=.02,s.ly=.05,1):0;live.frame(now,at==='end'?7:d,moving||now-act<260);}else if(stills||d>.25||pics[3])fade();
   if(!(seen||endSeen)||document.hidden)return;if(live||moving||mOn)raf=requestAnimationFrame(tick);}
  function wake(){if(!raf&&(seen||endSeen)&&!document.hidden){prev=performance.now()-16;raf=requestAnimationFrame(tick);}}
@@ -83,6 +83,6 @@ import {camera,project,ss} from './cam.js';
   for(const e of['pointerenter','touchstart','focus'])mb.addEventListener(e,pics,{once:true,passive:true});setTimeout(pics,6000);
  menu.addEventListener('click',e=>{if(e.target.closest('.st7-x')||e.target.closest('a'))menu.close();});}
  // ---- Christmas: the pictures, the scene and a small extra file come from street/xmas/ while <html> has the class "xmas" (date at the top of index.html)
- if(xmas){if(box)box.querySelectorAll('.st7-still source,.st7-still img').forEach(e=>{const a=e.srcset?'srcset':'src';e.setAttribute(a,e.getAttribute(a).replace('/street/','/street/xmas/'));});import(new URL('xmas/page.js'+(ver?'?'+ver:''),base).href).then(m=>m.start({pin,box,menu,calm,get:()=>({at,d,sun,live})})).catch(()=>{});}
+ if(xmas){if(box)box.querySelectorAll('.st7-still source,.st7-still img').forEach(e=>{const a=e.srcset?'srcset':'src';e.setAttribute(a,e.getAttribute(a).replace('/street/','/street/xmas/'));});import(new URL('xmas/page.js'+(ver?'?'+ver:''),base).href).then(m=>{extra=m.start({pin,box,menu,calm,input,onBot,get:()=>({at,d,sun,live,own:own.trim(),typing})});}).catch(()=>{});}
  measure();want=d=day();wantSun=sun=sunAt();scrolled();text();place(true);if(document.fonts)document.fonts.ready.then(()=>place(true));
 })();

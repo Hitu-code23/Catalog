@@ -5,7 +5,7 @@ export const CAMS={
  end:{p:[-1.16,1.36,5.25],l:[-1.40,1.60,-.45],f:41,sx:0,ss:1},
  mob:{p:[-.42,1.40,4.80],l:[-.36,1.20,-.45],f:52,sx:-.40,ss:.80}};
 // where the Christmas snowman stands: x, y, z, size, turn, side he is rolled in from. At the ending he is behind the counter, next to the robot
-export const MAN={desk:[-1.72,0,.20,1,.62,-1],tab:[-.86,0,.60,.70,.42,-1],mob:[.31,0,.56,.66,-.42,1],end:[.72,.74,-.66,1,-.34,1],mobend:[.50,.80,-.66,.90,-.20,1]},man=(kind,at,as)=>MAN[at==='end'?(kind==='mob'?'mobend':'end'):kind==='desk'&&as<1.55?'tab':kind];
+export const MAN={desk:[-1.72,0,.20,1,.62,-1],tab:[-.86,0,.60,.70,.42,-1],mob:[.31,0,.56,.66,-.42,1],end:[.72,.74,-.66,1,-.34,1],mobend:[.50,.80,-.66,.90,-.20,1],card:[.80,0,.56,.88,-.42,1]},man=(kind,at,as)=>MAN[at==='end'?(kind==='mob'?'mobend':'end'):kind==='desk'&&as<1.55?'tab':kind];
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 export const ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x);};
 export function camera(aspect,d,at){const k=aspect<.95?'mob':at==='end'?'end':'desk',c=CAMS[k];const p=c.p.slice(),l=c.l.slice();

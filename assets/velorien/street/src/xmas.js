@@ -1,6 +1,6 @@
 // Christmas on the street. Only the seasonal build (scene-xmas.js) contains this; ui.js picks that build until the date in season.js.
 // Snow falls and settles, a snowman is built next to the stall over days 1 to 5, gets a scarf and a chai on day 7, melts at sunrise and is back at night.
-import * as T from 'three';import {mat,G} from './mat.js';import {V,M,lathe,taper,mats} from './robot.js';import {man} from './cam.js';
+import * as T from 'three';import {mat,G} from './mat.js';import {V,M,lathe,taper,mats} from './robot.js';import {man,MAN} from './cam.js';import * as P from './party.js';export const ev=P.ev;
 const L=T.MathUtils.lerp,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x);},back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const n1=(x,s=0)=>Math.sin(x*1.0+s)*.5+Math.sin(x*2.3+s*1.7+1.3)*.3+Math.sin(x*5.1+s*.6+.4)*.2;
 let m={};
@@ -11,7 +11,7 @@ function drift(x0,x1,top,drip,dep,s=0,n=150){const J=14,P=[],U=[],I=[];for(let i
 const twig=()=>{const g=new T.Group(),w=m.twig;M(taper([[0,0,0],[.12,.02,.01],[.25,.012,.02],[.37,.045,.02]],t=>.0125-.005*t,22,8),w,0,0,g);for(const[a,b]of[[[.30,.026,.02],[.37,.115,.03]],[[.335,.034,.02],[.43,.085,.045]],[[.34,.036,.02],[.435,.01,.03]]])M(taper([a,[(a[0]+b[0])/2,(a[1]+b[1])/2+.008,(a[2]+b[2])/2],b],t=>.0075-.0035*t,8,6),w,0,0,g);return g;};
 function glass(){const g=new T.Group(),r=y=>.034+.013*y/.125,y=.090;M(lathe([[0,.009],[r(.009)-.004,.009],[r(y)-.004,y]],28),mat({c:'#c8743a',kind:8,c2:'#b9743a',gloss:.35,id:.61,scale:4}),0,0,g);M(new T.CircleGeometry(r(y)-.0042,28),mat({c:'#d99a5a',kind:8,c2:'#c98c50',gloss:.3,id:.64,scale:9}),[0,y+.0004,0],[-Math.PI/2,0,0],g);
  const o=M(lathe([[0,.006],[.030,.006],[.034,0],[.036,.010],[r(.125),.125],[r(.125)-.003,.125],[.032,.012]],36),mat({def:{GLASS:1,TRANSP:1},transp:1,id:0,side:T.DoubleSide}),0,0,g);o.renderOrder=5;M(new T.TorusGeometry(r(.125)-.001,.0026,6,36),mat({c:'#eef2e2',c2:'#fff',gloss:.5,id:0}),[0,.125,0],[Math.PI/2,0,0],g);return g;}
-export const X={};export let hit=0;export const took=()=>{hit=0;};
+export const X={};
 export function build(S,ST,R,Z){
  const snow=(id,em=.15)=>mat({c:'#d3def8',c2:'#b3c2ee',kind:15,em,scale:2.2,id});
  m={s1:snow(.83),s2:snow(.86),s3:snow(.89),lay:snow(.80,.12),coal:mat({c:'#17141a',c2:'#3a3340',wear:.2,gloss:.45,scale:6,id:.97}),nose:mat({c:'#ff7d1f',kind:8,c2:'#e8590c',gloss:.12,scale:6,id:.55}),twig:mat({c:'#5b4231',c2:'#2c1f1a',kind:1,scale:3,id:.44}),
@@ -33,13 +33,14 @@ export function build(S,ST,R,Z){
  {const g=new T.CircleGeometry(.60,64),P=g.attributes.position;for(let i=1;i<P.count;i++){const a=Math.atan2(P.getY(i),P.getX(i)),k=.84+.13*Math.sin(a*3+.6)+.07*Math.sin(a*5+2.);P.setXY(i,P.getX(i)*k,P.getY(i)*k*.80);}X.pud=M(g,m.wet,[0,.027,.04],[-Math.PI/2,0,0],A);X.pud.dyn=1;}
  // ---- snow that lies on things. The rest (palms, kerb, paving) gets it from the paint, see snowy() in mat.js
  X.roof=new T.Group();Z.roof.add(X.roof);M(drift(-1.43,1.43,.085,.095,.095,1.2),m.lay,[0,2.485,.715],0,X.roof).dyn=1;
- X.sign=new T.Group();Z.sign.add(X.sign);M(drift(-1.25,1.25,.050,.030,.040,5.1,120),m.lay,[0,.240,-.02],0,X.sign).dyn=1;
+ X.sg=Z.sign;X.sign=new T.Group();Z.sign.add(X.sign);M(drift(-1.25,1.25,.050,.030,.040,5.1,120),m.lay,[0,.240,-.02],0,X.sign).dyn=1;
  X.top=new T.Group();ST.add(X.top);M(drift(-1.19,1.19,.055,.045,.055,8.3,120),m.lay,[0,2.595,.24],0,X.top).dyn=1;
  X.bar=new T.Group();ST.add(X.bar);[[-1.18,-.56,2.],[-.40,.03,6.],[.12,1.18,9.]].forEach(([a,b,s])=>{M(drift(a,b,.026,.050,.034,s,Math.round((b-a)*60)),m.lay,[0,.950,.322],0,X.bar).dyn=1;});
  // ---- a Santa hat for the robot, sitting on the kettle's handle
  {const g=X.hat=new T.Group();g.position.set(0,.212,-.012);g.rotation.set(-.10,0,.07);R.head.add(g);
   M(taper([[0,0,0],[.002,.075,0],[.014,.150,0],[.060,.212,.008],[.128,.222,.020],[.178,.176,.034],[.196,.116,.046]],t=>L(.122,.022,Math.pow(t,.72)),48,22),m.felt,0,0,g);
   const f=new T.TorusGeometry(.120,.034,14,64),P=f.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),a=Math.atan2(y,x),r=Math.hypot(x,y),k=1+.10*Math.sin(a*11)+.08*Math.sin(a*7+z*80);P.setXYZ(i,Math.cos(a)*(.120+(r-.120)*k),Math.sin(a)*(.120+(r-.120)*k),z*k);}f.computeVertexNormals();M(f,m.fur,[0,.006,0],[Math.PI/2,0,0],g);M(ball(.044,7.),m.fur,[.198,.090,.050],0,g);}
+ P.build(S,ST,R,X,ball,m);
  // ---- the snowball he throws
  X.sb=new T.Group();S.add(X.sb);M(ball(.052,3.),m.s3,0,0,X.sb).dyn=1;
  // ---- falling snow: drawn over the finished painting, one call, hidden behind whatever is in front of it
@@ -53,7 +54,7 @@ export function build(S,ST,R,Z){
 }
 const pop=(o,k)=>{o.visible=k>.01;o.scale.setScalar(Math.max(.01,k));};
 export function pose(d,t,st,cam,R){
- const dw=st.dawn||0,wv=st.wave||0,a=man(cam.kind,st.place,cam.as),A=X.A,ml=ss(.05,.86,dw),h=1-ml,done=ss(5.2,5.8,d);
+ const dw=st.dawn||0,wv=st.wave||0,a=st.still?MAN.card:man(cam.kind,st.place,cam.as),A=X.A,ml=ss(.05,.86,dw),h=1-ml,done=ss(5.2,5.8,d);
  G.uSnow.value=L(.34,1,ss(0,6.2,d))*(1-.93*ss(.0,.75,dw));G.uTw.value.set(...cam.kind==='end'?[.50,.615,.0175]:cam.kind==='mob'?[.150,.80,.0150]:[-.262,.70,.0175]);
  // snow on the stall, thinner and thinner as the sun comes up
  const lay=(g,k)=>{g.visible=k>.02;g.scale.set(1,Math.max(.02,k),Math.max(.02,Math.sqrt(k)));};const lv=ss(.7,3.2,d)*h,low=.55+.45*ss(0,5,d);for(const[g,y]of[[X.roof,2.485],[X.sign,.240],[X.top,2.595],[X.bar,.950]]){const k=g===X.top?low*h*(1-ss(.9,1.5,d)):g===X.bar?low*h:lv;lay(g,k);for(const c of g.children){const s=g.scale;c.position.y=y/s.y;c.position.z=c.userData.z??=c.position.z,c.position.z=c.userData.z/s.z;}}
@@ -79,9 +80,10 @@ export function pose(d,t,st,cam,R){
  {const k=back((d-6.55)/.35),q=ss(.35,.85,ml),g=X.arm[0],n=V(.385,.055,.03).applyEuler(g.rotation).add(g.position);X.cup.visible=k>.01;X.cup.position.set(L(n.x,-.40,q),L(n.y-.045,.022,q),L(n.z+.02,.24,q));X.cup.rotation.set(0,0,.03*Math.sin(t*1.3)*h);X.cup.scale.setScalar(Math.max(.01,k*1.45));}
  {const k=ss(.12,.95,ml);X.pud.visible=k>.01;X.pud.scale.set(Math.max(.01,k)*1.05,Math.max(.01,k)*1.05,1);}
  // ---- the throw
- X.sb.visible=false;if(th>.0&&th<.95){A.updateMatrixWorld(true);const hand=V(.40,.06,.03).applyMatrix4(X.arm[1].matrixWorld);X.sb.visible=true;if(th<.36){X.sb.position.copy(hand);X.sb.scale.setScalar(s*back(th/.16)||.01);X.from=hand;}else{const u=cl((th-.36)/.46),f=X.from||hand,c=V(...cam.p),e=V(...cam.l).sub(c).normalize(),to=c.clone().addScaledVector(e,.62);X.sb.position.lerpVectors(f,to,u*u*.55+u*.45);X.sb.position.y+=.42*u*(1-u);X.sb.scale.setScalar(L(s,1.5,u));X.sb.rotation.set(t*9,t*7,0);if(u>=1){X.sb.visible=false;if(!X.did){X.did=1;hit=1;}}}}else X.did=0;
+ X.sb.visible=false;if(th>.0&&th<.95){A.updateMatrixWorld(true);const hand=V(.40,.06,.03).applyMatrix4(X.arm[1].matrixWorld);X.sb.visible=true;if(th<.36){X.sb.position.copy(hand);X.sb.scale.setScalar(s*back(th/.16)||.01);X.from=hand;}else{const bot=st.aim==='bot',u=cl((th-.36)/(bot?.34:.46)),f=X.from||hand,c=V(...cam.p),e=V(...cam.l).sub(c).normalize(),to=bot?R.head.localToWorld(V(0,.01,.21)):c.clone().addScaledVector(e,.62);X.sb.position.lerpVectors(f,to,bot?u:u*u*.55+u*.45);X.sb.position.y+=(bot?.34:.42)*4*u*(1-u)*(bot?.5:.25);X.sb.scale.setScalar(L(s,bot?1.3:1.5,u));X.sb.rotation.set(t*9,t*7,0);if(u>=1){X.sb.visible=false;if(!X.did){X.did=1;bot?P.hit(t):ev.push('screen');}}}}else X.did=0;
+ P.pose(d,t,st,cam,R,X);
  // falling snow stops with the sun
  X.fm.uniforms.k.value=(.50+.42*ss(0,3,d))*(1-ss(.05,.55,dw));X.fm.uniforms.rf.value=d>.9?1:0;X.fm.uniforms.c.value.setRGB(L(.86,1,dw),L(.87,.93,dw),L(1,.90,dw));
 }
-export function flakes(Rn,cam,gb,as){const u=X.fm.uniforms;if(u.k.value<.01)return;u.tD.value=gb.depthTexture;Rn.getDrawingBufferSize(u.o.value);X.fl.geometry.setDrawRange(0,as<.95?520:900);Rn.setRenderTarget(null);Rn.render(X.fs,cam);}
-export async function warm(Rn,cam){for(const o of[X.A,X.roof,X.sign,X.top,X.bar,X.sb,X.cup,X.sc,X.nose,X.pud,...X.arm,...X.B.map(b=>b.g)])o.visible=true;await Rn.compileAsync(X.fs,cam);}
+export function flakes(Rn,cam,gb,as){P.draw(Rn,cam,gb,as,X.sg);const u=X.fm.uniforms;if(u.k.value<.01)return;u.tD.value=gb.depthTexture;Rn.getDrawingBufferSize(u.o.value);X.fl.geometry.setDrawRange(0,as<.95?520:900);Rn.setRenderTarget(null);Rn.render(X.fs,cam);}
+export async function warm(Rn,cam){for(const o of[X.A,X.roof,X.sign,X.top,X.bar,X.sb,X.cup,X.sc,X.nose,X.pud,...X.arm,...X.B.map(b=>b.g)])o.visible=true;await P.warm(Rn,cam,X);await Rn.compileAsync(X.fs,cam);}
