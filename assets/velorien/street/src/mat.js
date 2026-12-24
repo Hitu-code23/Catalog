@@ -147,7 +147,7 @@ function snowy(s){const r=(a,b)=>{if(s.split(a).length!==2)throw Error('snowy: '
   vec2 q=vec2(x,d.y-.47*uTw.y-uTw.z*.62)/uTw.z;float r=length(q),a=abs(mod(atan(q.x,q.y)+.62832,1.25664)-.62832);vec2 p=r*vec2(cos(a),sin(a));float s=smoothstep(-.05,.05,-.66*p.y-.247*(p.x-1.));c+=vec3(1.1,.62,.22)*exp(-r*r*.42)*.55*(1.-.6*uDawn);c=mix(c,mix(vec3(2.7,1.75,.62),vec3(1.7,1.0,.30),uDawn),s);}`);
  r('float on=clamp((uPw*1.12-vI)*9.,0.,1.);emc=uCol*em*','float on=clamp((uPw*1.12-vI)*9.,0.,1.);vec3 kc=uCol;if(uCount>0.){float q=mod(floor(vI*uCount+.5),3.);kc=(q<.5?vec3(1.,.075,.05):q<1.5?vec3(.05,.80,.13):vec3(1.,.50,.10))*(.62+.46*smoothstep(.2,.8,.5+.5*sin(uTime*1.7+q*2.1)));}emc=kc*em*');
  r(' float sh=shadow(vW,N);',`#if !defined(GRASS)&&!defined(LEAF)
- if(uKind==15){base=mix(uCol,uCol2,smoothstep(.40,.72,n1)*.55)*(.92+.16*br);emc=uCol*uEm+vec3(.55,.55,.75)*step(.988,h3(floor(O*70.)))*.35;}
+ if(uKind==15){vec3 q=vO*52.;float rim=1.-max(dot(N,V),0.);N=normalize(N+(vec3(ns(q),ns(q+17.),ns(q+31.))-.5)*.62);base=mix(uCol,uCol2,smoothstep(.40,.72,n1)*.45)*(.90+.16*br+.16*(ns(q*1.7)-.5));emc=uCol*uEm+vec3(.50,.58,.95)*rim*rim*rim*.20+vec3(.55,.55,.75)*step(.988,h3(floor(O*70.)))*.35;}
  else if(uSnow>0.&&uSnK>0.&&N.y>.34&&(uKind<4||uKind==7)){float g=fb(vW*vec3(1.7,2.6,1.7)+4.)*.72+ns(vW*9.)*.28,th=mix(.80,uKind==3?.30:.16,uSnow);float k=smoothstep(th,th+.085,g+(N.y-.75)*.35)*smoothstep(.34,.62,N.y)*uSnK;base=mix(base,(uKind==3?vec3(.235,.25,.345):vec3(.60,.64,.80))*(.80+.4*n1),k);gloss*=1.-k;if(k>.5&&edgeId>0.)edgeId=uId;}
 #endif
  float sh=shadow(vW,N);`);return s;}

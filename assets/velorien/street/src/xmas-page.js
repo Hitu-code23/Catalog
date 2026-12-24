@@ -26,12 +26,15 @@ export function start({pin,box,menu,calm,get,input,onBot}){
 .stxm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.st7-menu>.stxm{position:fixed}`;document.head.append(css);
  const size=(c,w,h,k)=>{c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);return g;},R=(a,b)=>a+(b-a)*Math.random(),track=n=>{if(window.hbvTrack)hbvTrack(n);},SVG=(d,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
  // ---- tap the snowman
- const onMan=(el,x,y)=>{const{at,d,sun,live}=get();if(!live||(at==='hero'&&(d<5||sun>.3)))return false;const w=el.clientWidth,h=el.clientHeight,as=w/h,c=camera(as,d,at),m=man(c.kind,at,as),P=v=>project(c,as,[m[0],m[1]+v*m[3],m[2]]),a=P(1.12),b=P(at==='end'?.40:0),r=Math.max(26,(b[1]-a[1])*h*(at==='end'?.40:.31));return Math.abs(x-a[0]*w)<r&&y>a[1]*h-10&&y<b[1]*h+6;};
+ const manAt=el=>{const{at,d}=get(),w=el.clientWidth,h=el.clientHeight,as=w/h,c=camera(as,d,at),m=man(c.kind,at,as),p=project(c,as,[m[0],m[1]+.98*m[3],m[2]]);return[p[0]*w,p[1]*h];};
+ const onMan=(el,x,y)=>{const{at,d,sun,live}=get();if(!live||(at==='hero'&&(d<5||sun>.3)))return false;const w=el.clientWidth,h=el.clientHeight,as=w/h,c=camera(as,d,at),m=man(c.kind,at,as),P=v=>project(c,as,[m[0],m[1]+v*m[3],m[2]]),a=P(1.30),b=P(at==='end'?.40:0),r=Math.max(26,(b[1]-a[1])*h*(at==='end'?.40:.31));return Math.abs(x-a[0]*w)<r&&y>a[1]*h-10&&y<b[1]*h+6;};
  const built=()=>{const{at,d,sun}=get();return at==='end'||(d>5.4&&sun<.3);},spot=(el,q)=>{const{at,d}=get(),w=el.clientWidth,h=el.clientHeight,p=project(camera(w/h,d,at),w/h,q);return[p[0]*w,p[1]*h];};
  const near=(el,x,y)=>{const{at,d,live}=get();if(!live||(at==='hero'&&d<5.8))return false;const a=spot(el,[-.775,1.18,.13]),b=spot(el,[-.775,.95,.13]),r=Math.max(25,(b[1]-a[1])*.62);return Math.abs(x-a[0])<r&&y>a[1]-10&&y<b[1]+12;};
- const what=(el,x,y)=>near(el,x,y)?'gift':onMan(el,x,y)?'man':get().live&&built()&&onBot(x,y)?'bot':'';
+ let seenAt=0;const what=(el,x,y)=>near(el,x,y)?'gift':onMan(el,x,y)?'man':get().live&&built()&&onBot(x,y)?'bot':'';
  for(const el of[pin,box])if(el){const at=e=>{const b=el.getBoundingClientRect();return what(el,e.clientX-b.left,e.clientY-b.top);};
   el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.target.closest('a,button,input')&&at(e))el.style.cursor='pointer';},{passive:true});
+  // his eyes follow the finger or the mouse
+  const eyes=e=>{const{live}=get();if(!live)return;const b=el.getBoundingClientRect(),m=manAt(el),q=Math.min(b.width,b.height)*.42,f=v=>Math.max(-1,Math.min(1,v)),s=live.st;s.mx=f((e.clientX-b.left-m[0])/q);s.my=f((e.clientY-b.top-m[1])/q);s.mon=1;seenAt=performance.now();};for(const n of['pointermove','pointerdown'])el.addEventListener(n,eyes,{passive:true});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')seenAt=0;});
   el.addEventListener('click',e=>{if(e.target.closest('a,button,input'))return;const w=at(e);if(w==='gift')openGift();else if(w&&get().live.toss(w))track(w==='bot'?'hero_robot_snowball':'hero_snowman_tap');});}
  const onev=n=>{if(n==='screen')splat(get().at==='end'?box:pin);if(snd)snd.fx(n);};
  // ---- pop-ups: the gift and the card
@@ -66,7 +69,7 @@ export function start({pin,box,menu,calm,get,input,onBot}){
   b.addEventListener('click',async()=>{want=!want;apply();if(!want||snd)return;track('xmas_sound_on');try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume();}const m=await import(new URL('sound.js'+new URL(import.meta.url).search,import.meta.url).href);snd=snd||m.create(ac,NY.on);}catch(e){want=false;}apply();});sbs.push(b);mb?el.insertBefore(b,mb):el.append(b);}
  {const io=new IntersectionObserver(l=>{l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));apply();},{threshold:.12});io.observe(pin);if(box)io.observe(box);document.addEventListener('visibilitychange',apply);apply();}
  // ---- runs with the hero's own loop
- function tick(){const{at,d,sun,live,own,typing}=get(),l=mid-Date.now();live.st.onev=onev;live.st.ny=NY.on?(l<=0&&l>-18e5?2:1):0;
+ function tick(){const{at,d,sun,live,own,typing}=get(),l=mid-Date.now();live.st.onev=onev;if(performance.now()-seenAt>3200)live.st.mon=0;live.st.ny=NY.on?(l<=0&&l>-18e5?2:1):0;
   const el=at==='end'?box:pin,on=!typing&&(at==='end'?!!own:d>6.55&&sun<.05),k=own?'s':'t';if(pill.parentNode!==el)el.append(pill);if(k!==pk){pk=k;pill.innerHTML=(own?SAVE:PEN)+(own?'Save my shop':'Type your shop name');pt='';}pill.classList.toggle('on',on);
   if(on){const c=camera(el.clientWidth/el.clientHeight,d,at),p=spot(el,[c.sx,2.335,.74]),t=`translate(${(p[0]-pill.offsetWidth/2).toFixed(0)}px,${(p[1]-pill.offsetHeight/2).toFixed(0)}px)`;if(t!==pt)pill.style.transform=pt=t;}}
  // the snowball lands on the glass, slides down and melts. The burst is painted once, then only moved

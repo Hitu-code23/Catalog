@@ -25,7 +25,7 @@ Christmas version (everything it loads is in `../xmas/`):
     npx esbuild xmas-page.js --bundle --minify --format=esm --target=es2020 --outfile=../xmas/page.js
     npx esbuild xmas-sound.js --bundle --minify --format=esm --target=es2020 --outfile=../xmas/sound.js
 
-- `xmas.js`: snow, snowman, Santa hat, the snowball. `party.js`: gift box, the robot being hit, the camel sleigh, fireworks
+- `xmas.js`: snow, the snowman (his moods are `joy` and `fear` in `pose`, his eyes follow `st.mx`/`st.my`), Santa hat, the snowball. `party.js`: gift box, the robot being hit, the camel sleigh, fireworks
 - `xmas-page.js`: taps, the gift pop-up (its offer is the `GIFT` block at the top), the "Save my shop" card, the countdown on the sign, snow in the menu
 - `xmas-sound.js`: wind, bells and effects, made in the browser. Off until someone taps the speaker
 - It is on until midnight before 2 January 2027 (Dubai). The date is in the small script at the top of `/index.html` (`Date.UTC(2027,0,1,20)`)
