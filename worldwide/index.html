@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Remote web design studio building fast, mobile-first websites for small businesses worldwide in 7–21 days from $1,499. Fixed USD prices, Website Care and AI tools.">
+    <meta name="description" content="Remote web design studio building fast, mobile-first websites for small businesses worldwide. Fixed USD prices from $1,499, live in 7–21 days.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <meta name="author" content="Velorien Creative Studio">
     <link rel="canonical" href="https://velorienstudiocreative.com/worldwide/">
@@ -231,7 +231,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);

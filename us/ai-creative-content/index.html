@@ -73,7 +73,7 @@
       <main class="route-main">
         <header class="route-head"><a href="/us/">Velorien home</a><h1>AI creative content</h1></header><section class="section creative" id="creative">
           <div class="container creative-grid">
-            <div class="creative-copy" data-reveal><h2 class="section-title display">Make the<br><span>scroll stop.</span></h2><p>Concepts, promotional visuals, and social-media-ready assets — AI-assisted, art-directed, and refined until they feel unmistakably yours.</p><ul class="creative-list"><li>AI-assisted promotional visuals</li><li>AI-generated creative concepts</li><li>Social-media-ready assets</li><li>Creative direction</li><li>Professional editing/refinement</li></ul><div class="creative-price"><strong>$349</strong><span>/ PROJECT</span></div><div class="creative-actions"><a class="btn btn-dark" data-service="AI Creative Content" href="/us/contact/?service=AI+Creative+Content">Create something new <span class="btn-ic btn-ic--arrow"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"></path></svg></span></a></div></div>
+            <div class="creative-copy" data-reveal><h2 class="section-title display">Make the<br><span>scroll stop.</span></h2><p>Concepts, promotional visuals, and social-media-ready assets — AI-assisted, art-directed, and refined until they feel unmistakably yours.</p><ul class="creative-list"><li>AI-assisted promotional visuals</li><li>AI-generated creative concepts</li><li>Social-media-ready assets</li><li>Creative direction</li><li>Professional editing/refinement</li></ul><div class="creative-price"><strong>$349</strong><span>/ PROJECT</span></div><div class="creative-actions"><a class="btn btn-dark" data-service="AI Creative Content" href="/us/contact/#service=AI+Creative+Content">Create something new <span class="btn-ic btn-ic--arrow"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"></path></svg></span></a></div></div>
 <figure class="studio-campaign" data-reveal data-delay="1"><div class="kinetic-mark" data-motion="creative" aria-hidden="true"><canvas></canvas></div><figcaption>Velorien motion study · Interactive brand identity</figcaption></figure>
           </div>
         </section>
@@ -123,7 +123,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);

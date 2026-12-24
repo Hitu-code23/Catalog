@@ -242,7 +242,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);
@@ -268,6 +268,6 @@
     </section>
     <script src="/assets/velorien/85d050a64abd12fa.js"></script>
     <script src="/assets/velorien/92b49b0356afc5e2.js"></script>
-  <script>(() => {const value=new URLSearchParams(location.search).get('service');const s=document.querySelector('#hbvService,#arForm select[name="service"]');if(s&&value&&[...s.options].some(o=>o.value===value)){s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}));}})();</script><script src="/assets/velorien/cfe1a25cf8d6fa81.js"></script><script src="/assets/velorien/motion-gallery-v1.js"></script><script src="/assets/velorien/signature-directory.js"></script><script src="/assets/velorien/micro.js?v=2" defer></script>
+  <script>(() => {const value=new URLSearchParams(location.search).get('service')||new URLSearchParams(location.hash.slice(1)).get('service');const s=document.querySelector('#hbvService,#arForm select[name="service"]');if(s&&value&&[...s.options].some(o=>o.value===value)){s.value=value;s.dispatchEvent(new Event('change',{bubbles:true}));}})();</script><script src="/assets/velorien/cfe1a25cf8d6fa81.js"></script><script src="/assets/velorien/motion-gallery-v1.js"></script><script src="/assets/velorien/signature-directory.js"></script><script src="/assets/velorien/micro.js?v=2" defer></script>
 </body>
 </html>

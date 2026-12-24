@@ -78,7 +78,7 @@
               <h2 class="section-title display">Your website is live.<br><em>We keep it running.</em></h2>
               <p class="care-summary">Keep your website updated, monitored and maintained without having to worry about the technical details.</p>
               <div class="care-price"><strong>$149</strong><span>/ MONTH</span></div>
-              <div class="care-actions"><a class="btn btn-primary" data-service="Website Care" href="/us/contact/?service=Website+Care">Get Website Care <span class="btn-ic btn-ic--arrow"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"></path></svg></span></a></div>
+              <div class="care-actions"><a class="btn btn-primary" data-service="Website Care" href="/us/contact/#service=Website+Care">Get Website Care <span class="btn-ic btn-ic--arrow"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"></path></svg></span></a></div>
             </div>
             <div class="care-card" data-reveal data-delay="1">
               <h3>What's included</h3>
@@ -146,7 +146,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);

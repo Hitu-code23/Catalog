@@ -138,7 +138,8 @@ body.day .vh-col--us{background:radial-gradient(120% 90% at 100% 0,#4a2a9c,trans
 body.day .vh-col--us .vh-col-head{background:rgba(255,255,255,.08)}
 body.day .vh-col--us li::before{background:#ff8cc8;color:#2a0f35}
 body.day .vh-faq summary::after{border-radius:50%}
-body.day .vh-faq details p{font-size:16px}
+body.day .vh-faq details p{font-size:16px}body.day .vh-faq details p a{text-decoration:underline;text-underline-offset:.2em}
+body.day .vh-guides{display:flex;flex-wrap:wrap;gap:2px 22px;margin:22px 0 0;font-size:16px}body.day .vh-guides b{flex-basis:100%;font-weight:500}body.day .vh-guides a{padding:8px 0;text-decoration:underline;text-decoration-color:rgba(201,49,36,.5);text-underline-offset:.28em}body.day .vh-guides a:hover{text-decoration-color:currentColor}
 
 /* the ending: night, the same stall, their name on the sign */
 body.day main>.st7-last{position:relative;padding:0!important;background:#0f0a1e;color:#fff}

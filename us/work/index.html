@@ -259,7 +259,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);

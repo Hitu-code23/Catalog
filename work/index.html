@@ -233,7 +233,8 @@
           </div>
         </section>
 
-        </main>
+        <nav class="vl-guides" aria-label="Guides"><style>.vl-guides{max-width:1180px;margin:0 auto;padding:8px 24px 64px;font-size:16px;line-height:1.5}.vl-guides h2{margin:0 0 6px;font:500 20px/1.3 Kanit,system-ui,sans-serif;letter-spacing:0;color:inherit}.vl-guides ul{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0;padding:0;list-style:none}.vl-guides a{display:inline-block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-color:rgba(124,92,255,.55);text-underline-offset:.28em}.vl-guides a:hover{text-decoration-color:currentColor}</style><h2>Guides</h2><ul><li><a href="/car-rental-website-design-dubai/">How we built EliteFleet’s booking</a></li><li><a href="/blog/salon-website-dubai/">What every salon website needs</a></li><li><a href="/blog/restaurant-website-dubai/">What a restaurant website needs</a></li></ul></nav>
+    </main>
 
       <footer class="vf" aria-label="Website footer">
       <div class="vf-main">
@@ -301,7 +302,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);

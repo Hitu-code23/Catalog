@@ -81,7 +81,7 @@
               <h2 class="section-title display">Let AI handle<br><em>the busywork.</em></h2>
               <p class="automations-summary">Our automated systems qualify leads and follow up with customers, from the first message to a confirmed booking, even when you’re away from your screen.</p>
               <div class="automations-price"><strong>AED 6,000</strong><span>Starting price per project</span></div>
-              <div class="automations-actions"><a class="btn btn-primary" data-service="AI Automations" href="/contact/?service=AI+Automations">Build my automation <span class="btn-mark"><svg viewbox="0 0 120 120" aria-hidden="true"><g fill="currentColor"><path d="M0 56V0A56 56 0 0 1 56 56Z"></path><path d="M64 0H120A56 56 0 0 1 64 56Z"></path><path d="M120 64V120A56 56 0 0 1 64 64Z"></path><path d="M56 120H0A56 56 0 0 1 56 64Z"></path></g><rect x="56" y="56" width="8" height="8" fill="#fff"></rect></svg></span></a></div>
+              <div class="automations-actions"><a class="btn btn-primary" data-service="AI Automations" href="/contact/#service=AI+Automations">Build my automation <span class="btn-mark"><svg viewbox="0 0 120 120" aria-hidden="true"><g fill="currentColor"><path d="M0 56V0A56 56 0 0 1 56 56Z"></path><path d="M64 0H120A56 56 0 0 1 64 56Z"></path><path d="M120 64V120A56 56 0 0 1 64 64Z"></path><path d="M56 120H0A56 56 0 0 1 56 64Z"></path></g><rect x="56" y="56" width="8" height="8" fill="#fff"></rect></svg></span></a></div>
             </div>
             <div class="automations-card" data-reveal data-delay="1">
               <h3>What's included</h3>
@@ -169,7 +169,7 @@
         const update = () => {
           ticking = false;
           const y = window.scrollY;
-          if (!reduce) root.style.setProperty('--spin', (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg');
+          if (!reduce) { const spin = (y * (small.matches ? 0.22 : 0.12)).toFixed(1) + 'deg'; document.querySelectorAll('.vl-spin').forEach((el) => el.style.setProperty('--spin', spin)); }
           if (!hdr) return;
           /* phones: the top bar stays put while scrolling, as soon as the hero's own nav has scrolled away */
           hdr.classList.toggle('is-shown', small.matches && y > 64);
