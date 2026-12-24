@@ -1,6 +1,6 @@
 import * as T from 'three';
 const nz=(()=>{const N=256,d=new Uint8Array(N*N*4);let q=1234567;const r=new Uint8Array(N*N);for(let i=0;i<N*N;i++){q=(q*16807)%2147483647;r[i]=q%256;}for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;d[i]=r[y*N+x];d[i+1]=r[((y+N-17)%N)*N+((x+N-37)%N)];d[i+3]=255;}const t=new T.DataTexture(d,N,N);t.wrapS=t.wrapT=T.RepeatWrapping;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;})();
-export const G={uNz:{value:nz},uSkyT:{value:null},uSkyVP:{value:new T.Matrix4()},uTime:{value:0},uPass:{value:0},uSunVP:{value:new T.Matrix4()},uSh:{value:null},uL:{value:new T.Vector3(.6,.55,-.45).normalize()},
+export const G={uDawn:{value:0},uNz:{value:nz},uSkyT:{value:null},uSkyT2:{value:null},uSkyVP:{value:new T.Matrix4()},uTime:{value:0},uPass:{value:0},uSunVP:{value:new T.Matrix4()},uSh:{value:null},uL:{value:new T.Vector3(.6,.55,-.45).normalize()},
  uSunC:{value:new T.Color(.50,.35,1.10)},uSkyA:{value:new T.Color(.070,.064,.155)},uGndA:{value:new T.Color(.056,.038,.060)},uFogC:{value:new T.Color(.016,.013,.045)},uFogW:{value:new T.Color(.10,.055,.23)},uFogD:{value:.034},
  uP0:{value:new T.Vector3()},uP0C:{value:new T.Color(2.4,.95,.22)},uP1:{value:new T.Vector3(0,-9,0)},uP1C:{value:new T.Color(4.2,2.15,.76)},
  uP2:{value:new T.Vector3()},uP2C:{value:new T.Color(1.5,.85,3.6)},uP3:{value:new T.Vector3()},uP3C:{value:new T.Color(2.6,2.3,4.2)},uLook:{value:new T.Vector2()},uOpen:{value:1},uFire:{value:1},uJit:{value:new T.Vector2()}};
@@ -48,22 +48,24 @@ float fogAmt(vec3 a,vec3 b){vec3 d=b-a;float l=length(d);float hh=max((a.y+b.y)*
 const FS=`
 precision highp float;precision highp sampler2D;
 layout(location=0) out vec4 o0;layout(location=1) out vec4 o1;
-in vec3 vW,vN,vO,vC;in vec2 vU;in float vI;uniform float uPw,uCount;uniform sampler2D uSkyT;uniform mat4 uSkyVP;
+in vec3 vW,vN,vO,vC;in vec2 vU;in float vI;uniform float uPw,uCount;uniform sampler2D uSkyT,uSkyT2;uniform mat4 uSkyVP;
 uniform int uPass,uKind;uniform float uTime,uWear,uGloss,uId,uEm,uAlpha,uFire,uOpen,uScale;uniform vec3 uCol,uCol2,uSunC,uSkyA,uGndA,uP0,uP0C,uP1,uP1C,uP2,uP2C,uP3,uP3C;uniform vec2 uLook;uniform mat4 uSunVP;uniform sampler2D uSh,uMap;
 ${NOISE}${FOG}
 float shadow(vec3 p,vec3 n){vec4 q=uSunVP*vec4(p+n*.018,1.);vec3 s=q.xyz/q.w*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.)return 1.;float a=h3(p*91.)*6.28;mat2 R=mat2(cos(a),-sin(a),sin(a),cos(a));float r=0.;vec2 o[6]=vec2[6](vec2(.2,.9),vec2(-.8,.3),vec2(.7,-.3),vec2(-.3,-.8),vec2(.1,.1),vec2(-.4,.6));for(int i=0;i<6;i++)r+=step(s.z-.0016,textureLod(uSh,s.xy+R*o[i]*.0011,0.).r);return r/6.;}
+uniform float uDawn;
 vec3 cloudsky(vec3 d){float y=max(d.y,0.);vec3 c=mix(vec3(.150,.066,.235),vec3(.034,.025,.092),smoothstep(.0,.24,y));c=mix(c,vec3(.006,.006,.020),smoothstep(.16,.65,y));
  float az=atan(d.x,-d.z);float s=max(dot(d,uL),0.);
  vec3 q=vec3(d.xz/(y+.22)*1.3,1.);q.x+=uTime*.01;float n=fb(q*1.5+fb(q*3.)*.8);c+=vec3(.05,.028,.095)*smoothstep(.46,.75,n)*smoothstep(.02,.22,y)*(1.-smoothstep(.45,.8,y))*.8;
  vec3 sp=floor(d*220.);float st=step(.9972,h3(sp))*smoothstep(.16,.4,y);c+=vec3(.75,.7,1.)*st*(.35+.45*sin(uTime*2.+h3(sp+3.)*40.));
+ if(uDawn>0.){vec3 a=mix(vec3(.98,.36,.10),vec3(.72,.22,.19),smoothstep(0.,.13,y));a=mix(a,vec3(.27,.13,.29),smoothstep(.09,.30,y));a=mix(a,vec3(.060,.075,.24),smoothstep(.26,.70,y));a+=vec3(1.05,.42,.10)*pow(s,6.)*.55+vec3(1.6,.95,.42)*pow(s,70.)*1.1;a+=vec3(.55,.17,.12)*smoothstep(.44,.74,n)*smoothstep(.03,.18,y)*(1.-smoothstep(.45,.85,y))*(.5+.9*pow(s,2.));c=mix(c,a,uDawn);}
  // skyline: three depths of towers with lit windows
  for(int i=0;i<3;i++){float f=float(i);float cw=.050-.007*f;float x=az+f*.37+.013;float id=floor(x/cw);float u=fract(x/cw);float r=h3(vec3(id,f*7.,2.));float w=.62+.34*h3(vec3(id,f,5.));float hh=.045+.17*r*r*(1.-.16*f)+.02*f*0.;float in_=step(abs(u-.5),w*.5);float top=hh-.014*step(.6,h3(vec3(id,f,9.)))*step(.18,abs(u-.5));
   if(h3(vec3(id,f,11.))>.72)top+=.030*step(abs(u-.5),.035);
-  float m=in_*smoothstep(top+.0012,top-.0012,d.y);vec3 bc=mix(vec3(.060,.034,.115),vec3(.013,.010,.030),f*.5);bc=mix(bc,vec3(.13,.062,.21),smoothstep(.07,-.01,d.y)*.5);
-  vec2 wq=vec2(u*w*8.+f,d.y*(150.-20.*f));vec2 wi=floor(wq),wf=fract(wq);float on=step(.60,h3(vec3(wi+id*13.,f+3.)))*step(.22,wf.x)*step(wf.x,.80)*step(.3,wf.y)*step(wf.y,.78);vec3 wc=mix(vec3(1.0,.62,.28),vec3(.62,.52,1.1),step(.68,h3(vec3(wi,id))));bc+=wc*on*(.16+.22*f)*(.5+.5*h3(vec3(wi.yx,id)));c=mix(c,bc,m);}
+  float m=in_*smoothstep(top+.0012,top-.0012,d.y);vec3 bc=mix(vec3(.060,.034,.115),vec3(.013,.010,.030),f*.5);bc=mix(bc,vec3(.13,.062,.21),smoothstep(.07,-.01,d.y)*.5);bc=mix(bc,mix(mix(vec3(.30,.13,.20),vec3(.085,.050,.115),f*.5),vec3(.80,.30,.13),smoothstep(.10,-.01,d.y)*.55),uDawn);
+  vec2 wq=vec2(u*w*8.+f,d.y*(150.-20.*f));vec2 wi=floor(wq),wf=fract(wq);float on=step(.60,h3(vec3(wi+id*13.,f+3.)))*step(.22,wf.x)*step(wf.x,.80)*step(.3,wf.y)*step(wf.y,.78);vec3 wc=mix(vec3(1.0,.62,.28),vec3(.62,.52,1.1),step(.68,h3(vec3(wi,id))));bc+=wc*on*(1.-.7*uDawn)*(.16+.22*f)*(.5+.5*h3(vec3(wi.yx,id)));c=mix(c,bc,m);}
  // one very tall stepped tower
- {float x=(az-.17)*1.0;float h=.0;float ax=abs(x);float tp=ax<.0016?.47:ax<.0045?.40:ax<.0085?.335:ax<.013?.265:ax<.018?.19:ax<.024?.12:0.;float m=smoothstep(tp+.0015,tp-.0015,d.y)*step(.001,tp);vec3 bc=mix(vec3(.040,.026,.080),vec3(.105,.058,.185),smoothstep(-.02,.02,x));vec2 wq=vec2(x*620.,d.y*210.);vec2 wf=fract(wq);float on=step(.45,h3(vec3(floor(wq),4.)))*step(.25,wf.x)*step(.35,wf.y);bc+=mix(vec3(.9,.72,.5),vec3(.6,.5,1.1),step(.5,h3(vec3(floor(wq),8.))))*on*.24;bc+=vec3(1.6,.5,1.2)*smoothstep(.006,.0,abs(d.y-.468))*step(ax,.002);c=mix(c,bc,m);}
- c=mix(c,vec3(.13,.060,.20),smoothstep(.075,-.01,d.y)*.6);return c;}
+ {float x=(az-.17)*1.0;float h=.0;float ax=abs(x);float tp=ax<.0016?.47:ax<.0045?.40:ax<.0085?.335:ax<.013?.265:ax<.018?.19:ax<.024?.12:0.;float m=smoothstep(tp+.0015,tp-.0015,d.y)*step(.001,tp);vec3 bc=mix(vec3(.040,.026,.080),vec3(.105,.058,.185),smoothstep(-.02,.02,x));bc=mix(bc,mix(vec3(.17,.085,.16),vec3(.44,.19,.17),smoothstep(-.02,.02,x)),uDawn);vec2 wq=vec2(x*620.,d.y*210.);vec2 wf=fract(wq);float on=step(.45,h3(vec3(floor(wq),4.)))*step(.25,wf.x)*step(.35,wf.y);bc+=mix(vec3(.9,.72,.5),vec3(.6,.5,1.1),step(.5,h3(vec3(floor(wq),8.))))*on*.24;bc+=vec3(1.6,.5,1.2)*smoothstep(.006,.0,abs(d.y-.468))*step(ax,.002);c=mix(c,bc,m);}
+ c=mix(c,mix(vec3(.13,.060,.20),vec3(.92,.35,.13),uDawn),smoothstep(.075,-.01,d.y)*.6);return c;}
 void main(){
  vec3 N=normalize(vN),V=normalize(cameraPosition-vW);vec3 base=uCol;float al=uAlpha,gloss=uGloss,em=uEm;vec3 emc=vec3(0);float edgeId=uId;
 #ifdef LEAF
@@ -72,7 +74,7 @@ void main(){
  if(uKind==2&&vU.y<0.){float s=abs(fract(vU.x*9.)-.5)*2.;if(-vU.y>.55+.45*sqrt(max(0.,1.-s*s)))discard;}
  if(uPass==1){o0=vec4(1);o1=vec4(0);return;}
  vec3 dv=-V;
- if(uKind==14){vec4 q=uSkyVP*vec4(vW-cameraPosition,0.);o0=vec4(textureLod(uSkyT,clamp(q.xy/q.w*.5+.5,.001,.999),0.).rgb,1.);o1=vec4(0,1,0,0);return;}
+ if(uKind==14){vec4 q=uSkyVP*vec4(vW-cameraPosition,0.);vec2 k=clamp(q.xy/q.w*.5+.5,.001,.999);vec3 sk=textureLod(uSkyT,k,0.).rgb;if(uDawn>0.)sk=mix(sk,textureLod(uSkyT2,k,0.).rgb,uDawn);o0=vec4(sk,1.);o1=vec4(0,1,0,0);return;}
  if(uKind==10){o0=vec4(cloudsky(normalize(vW-cameraPosition)),1);o1=vec4(0,1,0,0);return;}
  if(!gl_FrontFacing)N=-N;
  vec3 O=vO*uScale;float br=fb(O*vec3(7.,22.,7.));float n1=fb(O*9.),n2=ns(O*42.);

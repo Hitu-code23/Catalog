@@ -39,4 +39,4 @@ export async function start({canvas,phone,force,onfail}){
       else if(blame<=0){const a=mode==='rest'?rest:move;if(a>MIN*1.02){cut=cut&&ema>cut.ema*.88?{...cut,n:cut.n+1}:{ema,move,rest,cap,mode,n:1};if(mode==='rest'){rest=Math.max(MIN,rest*.7);move=Math.min(move,rest);}else{cap=move*.92;move=Math.max(MIN,move*.68);}size(mode==='rest'?rest:move);reset();}else if(ema>70&&++slow>4)return fail(),false;else reset();}}
      else if(since>900&&ema<=lim){if(cut&&cut.mode===mode)cut=null;if(mode==='move'&&ema<Math.max(18.5,beat*1.1)&&move<Math.min(cap,full())*.95)room=true;since=0;}}
     else if(gap>=250)reset();}
-   E.draw(d,t,st,{moving});return true;}};}
+   st.dawn=want.dawn||0;st.wave=want.wave||0;st.place=want.place;E.draw(d,t,st,{moving});return true;}};}

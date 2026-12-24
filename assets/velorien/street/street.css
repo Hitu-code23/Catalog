@@ -1,7 +1,8 @@
 /* Velorien homepage hero: "a shop in seven days". Scoped to .st7 so nothing else on the site changes. */
 #top.st7{position:relative;display:block;width:100vw;max-width:none;height:100vh;height:100svh;min-height:0;max-height:none;margin:0 calc(50% - 50vw);padding:0;border:0;overflow:visible;isolation:auto;background:#0b0912;color:#fff;font-family:Kanit,system-ui,sans-serif}
 #top.st7::before,#top.st7::after{display:none}
-.st7-js #top.st7{height:290vh;height:calc(100lvh + 190svh)}
+/* the stage: 190 for the seven days, 70 for the sunrise, 55 for the page sliding over it */
+.st7-js #top.st7{height:415vh;height:calc(155lvh + 260svh)}
 .st7-pin{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;background:#0b0912;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html:not(.st7-js) .st7-pin{height:100%}
 html:not(.st7-js) :is(.st7-head,.st7-days){display:none}
@@ -10,8 +11,11 @@ html:not(.st7-js) #top.st7{height:calc(100vh - 130px)}
 .st7-still,.st7-live{position:absolute;inset:0;width:100%;height:100%;display:block}
 .st7-still img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:calc(50% + var(--dx,0px)) 50%}
 .st7-over{opacity:0}
+.is-dawn .st7-shade{opacity:.7}
+#top.is-dawn h1{color:#fff!important;font-weight:400}
+.st7-shade{transition:opacity .6s}
 .st7-live{opacity:0;transition:opacity .9s ease}
-.is-live .st7-live{opacity:1}
+.st7-live.on{opacity:1}
 .st7-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(8,7,12,.90) 0%,rgba(8,7,12,.42) 22%,rgba(8,7,12,0) 42%),linear-gradient(180deg,rgba(8,7,12,.5),rgba(8,7,12,0) 13%)}
 
 .st7-ui{position:absolute;inset:0 0 auto;height:100vh;height:100svh;pointer-events:none}

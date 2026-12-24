@@ -1,13 +1,16 @@
-# Homepage hero: a shop in seven days
+# Homepage street: a shop in seven days, then sunrise, then night again
 
 Source for the 3D street scene on the homepage. The site itself only loads the built files one folder up
-(`scene.js`, `street.js`, `street.css` and the `day*.webp` pictures).
+(`scene.js`, `street.js`, `street.css`, `day.css` and the `.webp` pictures).
 
 - `mat.js`, `robot.js`, `scene.js`: the painted materials, the robot and the stall
 - `engine.js`: what happens on each day, plus the paint, blur and glow passes
 - `live.js`: picks a resolution the visitor's device can hold, or hands over to the pictures
 - `ui.js`: scroll, captions, the sign you can type on, menu
-- `cam.js`: camera, shared by the 3D and the pictures
+- `cam.js`: cameras (hero, phone, ending), shared by the 3D and the pictures
+
+`day.css` is the look of everything below the hero. It only applies to pages with `<body class="day">`.
+There is one 3D canvas: `ui.js` moves it from the hero to the ending when the visitor gets there.
 
 Rebuild:
 
@@ -15,5 +18,5 @@ Rebuild:
     npx esbuild engine.js --bundle --minify --format=esm --target=es2020 --outfile=../scene.js
     npx esbuild ui.js --bundle --minify --format=iife --target=es2020 --outfile=../street.js
 
-After a rebuild, raise `?v=1` on `street.css` and `street.js` in `/index.html`.
+After a change, raise the `?v=` number on `street.css`, `day.css` or `street.js` in `/index.html`.
 Add `?stills` to the address to see the picture-only version.
