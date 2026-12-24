@@ -77,6 +77,10 @@ import {camera,project,ss} from './cam.js';
  // ---- menu
  const menu=document.querySelector('.st7-menu'),mb=$('.st7-mb');if(menu&&menu.showModal){const nav=document.querySelector('.site-directory'),into=menu.querySelector('.st7-links');
   if(nav&&!into.children.length)nav.querySelectorAll('details').forEach(t=>{const s=document.createElement('section'),h=document.createElement('h3');h.textContent=t.querySelector('summary').textContent;s.append(h);t.querySelectorAll('a').forEach(a=>{const c=a.cloneNode(true);c.removeAttribute('id');s.append(c);});into.append(s);});
-  mb.addEventListener('click',()=>{menu.showModal();mb.setAttribute('aria-expanded','true');});menu.addEventListener('close',()=>mb.setAttribute('aria-expanded','false'));menu.addEventListener('click',e=>{if(e.target.closest('.st7-x')||e.target.closest('a'))menu.close();});}
+  mb.addEventListener('click',()=>{menu.showModal();mb.setAttribute('aria-expanded','true');});menu.addEventListener('close',()=>mb.setAttribute('aria-expanded','false'));
+  // fetch the menu's pictures a few seconds in, or as soon as a finger or pointer reaches the button, so it opens with the street already there
+  let got=0;const pics=()=>{if(got++)return;const small=matchMedia('(max-width:760px),(max-aspect-ratio:95/100) and (max-width:900px)').matches;for(const n of['bulbs',small?'menu-phone':'menu'])new Image().src='/assets/velorien/street/'+n+'.webp';};
+  for(const e of['pointerenter','touchstart','focus'])mb.addEventListener(e,pics,{once:true,passive:true});setTimeout(pics,6000);
+ menu.addEventListener('click',e=>{if(e.target.closest('.st7-x')||e.target.closest('a'))menu.close();});}
  measure();want=d=day();wantSun=sun=sunAt();scrolled();text();place(true);if(document.fonts)document.fonts.ready.then(()=>place(true));
 })();

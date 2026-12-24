@@ -62,21 +62,24 @@ html:not(.st7-js) #top.st7{height:calc(100vh - 130px)}
 .st7-js.st7-past .shell>header.nav{transform:none!important;visibility:visible;transition-delay:0s}
 html.st7-js:not(.st7-past):not(.vlc-open) :is(.vlc-launch,.vlc-teaser,.back-to-top),html.st7-js:not(.st7-past) .scroll-progress{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
-/* menu */
-.st7-menu{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow-y:auto;overscroll-behavior:contain;background:#0d0a16;color:#fff;font-family:Kanit,system-ui,sans-serif}
+/* menu: the hero's own street at night, without the shop, and its string lights across the top */
+.st7-menu{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(13,10,22,.66),rgba(13,10,22,.40) 40%,rgba(13,10,22,.12) 68%,rgba(13,10,22,.62)),url(/assets/velorien/street/menu.webp) 50% 100%/cover no-repeat #120d22;color:#fff;font-family:Kanit,system-ui,sans-serif}
 .st7-menu[open]{animation:st7in .35s cubic-bezier(.23,1,.32,1)}
 @keyframes st7in{from{opacity:0;transform:translateY(-14px)}}
 .st7-menu::backdrop{background:#0d0a16}
-.st7-min{display:flex;flex-direction:column;min-height:100.2%;padding:22px 52px 46px}
+.st7-min{position:relative;display:flex;flex-direction:column;min-height:100.2%;padding:22px 52px 46px}
+.st7-min::before{content:"";position:absolute;top:92px;left:0;right:0;height:clamp(58px,6.8vw,128px);background:url(/assets/velorien/street/bulbs.webp) 0 0/50% 100% repeat-x;pointer-events:none}
+.st7-menu[open] .st7-min::before{animation:st7lit .9s .12s both}
+@keyframes st7lit{0%{opacity:0}35%{opacity:.55}50%{opacity:.3}100%{opacity:1}}
 .st7-mtop{display:flex;align-items:center;justify-content:space-between}
 .st7-x{display:grid;place-items:center;width:48px;height:48px;margin-right:-10px;border:0;background:none;color:#fff;cursor:pointer}
 .st7-x svg{width:26px;height:26px}
-.st7-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin:auto 0;padding:48px 0}
-.st7-links h3{margin:0 0 14px;color:#a48bff;font:400 14px/1 Kanit,system-ui,sans-serif;letter-spacing:0;text-transform:none}
-.st7-links a{display:block;padding:9px 0;color:#fff;font:500 24px/1.15 Kanit,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none}
-.st7-links a:hover,.st7-links a:focus-visible{color:#ffa6d6}
+.st7-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin:clamp(112px,17vh,180px) 0 auto;padding:0 0 48px}
+.st7-links h3{margin:0 0 14px;color:#f3d58b;font:500 14px/1 Kanit,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.st7-links a{display:block;padding:9px 0;color:#fff;font:500 24px/1.15 Kanit,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;text-shadow:0 1px 14px rgba(13,10,22,.55)}
+.st7-links a:hover,.st7-links a:focus-visible{color:#ffd98a}
 .st7-acts{display:flex;flex-wrap:wrap;gap:12px}
-.st7-acts a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;font:500 15px/1 Kanit,system-ui,sans-serif;text-decoration:none}
+.st7-acts a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(10,8,18,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 15px/1 Kanit,system-ui,sans-serif;text-decoration:none}
 .st7-acts a:first-child,.st7-acts a:hover{background:#fff;border-color:#fff;color:#14101f}
 
 /* what used to sit in the hero, now straight after it */
@@ -88,7 +91,7 @@ main>.st7-next{padding:calc(22px + clamp(36px,4.6vw,72px)) clamp(18px,4vw,56px) 
 .st7-next .vh-assure svg{background:rgba(106,69,232,.12);color:var(--v-violet,#6a45e8)}
 .st7-next .vh-founder{border:1px solid var(--v-line-2,#dcd8e4);box-shadow:0 24px 50px -32px rgba(14,14,17,.5)}
 
-@media (max-width:920px){.st7-links{grid-template-columns:1fr 1fr;gap:34px 24px;margin:0;padding:34px 0}.st7-next-in{grid-template-columns:1fr}.st7-next .vh-founder{width:min(100%,420px)}}
+@media (max-width:920px){.st7-links{grid-template-columns:1fr 1fr;gap:34px 24px}.st7-next-in{grid-template-columns:1fr}.st7-next .vh-founder{width:min(100%,420px)}}
 @media (max-width:760px),(max-aspect-ratio:95/100) and (max-width:900px){
  .st7-head{padding:12px 22px}.st7-brand svg{height:25px}.st7-mb{width:44px;height:44px}
  .st7-foot{left:22px;right:22px;bottom:30px;display:block}
@@ -98,11 +101,14 @@ main>.st7-next{padding:calc(22px + clamp(36px,4.6vw,72px)) clamp(18px,4vw,56px) 
  #top.st7 h1{max-width:150px;font-size:11.5px;line-height:1.4}
  .st7-cta{min-height:48px;padding:0 21px;font-size:15px}
  .st7-msg{padding:9px 13px;font-size:14.5px}
+ .st7-menu{background:linear-gradient(180deg,rgba(13,10,22,.58),rgba(13,10,22,.42) 55%,rgba(13,10,22,.10) 76%,rgba(13,10,22,.6)),url(/assets/velorien/street/menu-phone.webp) 50% 100%/cover no-repeat #120d22}
+ .st7-min::before{top:58px;height:52px;background-size:100% 100%}.st7-links{margin:64px 0 auto;padding:0 0 30px}
  .st7-min{padding:12px 22px 34px}.st7-links a{font-size:19px;padding:9px 0}.st7-links h3{font-size:13px;margin-bottom:8px}
 }
+@media (min-width:520px) and (max-width:900px) and (max-aspect-ratio:95/100),(min-width:520px) and (max-width:760px){.st7-min::before{background-size:50% 100%}}
 @media (max-width:360px){#top .st7-caps p{font-size:38px}.st7-days button{min-width:24px}.st7-cta{padding:0 17px;font-size:14px}}
 @media (max-height:520px) and (min-aspect-ratio:1/1){.st7-foot{bottom:18px}.st7-head{padding-top:6px}.st7-days{margin-bottom:0}#top .st7-caps p{font-size:36px}.st7-cta{min-height:44px}#top.st7 h1{font-size:12px}.st7-side{gap:10px}}
 @media (max-height:720px) and (max-aspect-ratio:95/100){.st7-shade{background:linear-gradient(0deg,rgba(8,7,12,.94) 0%,rgba(8,7,12,.74) 34%,rgba(8,7,12,.40) 48%,rgba(8,7,12,0) 62%),linear-gradient(180deg,rgba(8,7,12,.5),rgba(8,7,12,0) 13%)}}
 @media (min-width:1800px){.st7-links a{font-size:32px}.st7-links h3{font-size:16px}#top .st7-caps p{font-size:80px}}
-@media (prefers-reduced-motion:reduce){.st7-days svg{animation:none}.st7-menu[open]{animation:none}#top .st7-caps p,.st7-msg,.st7-msg.on{transition:none}}
+@media (prefers-reduced-motion:reduce){.st7-days svg{animation:none}.st7-menu[open],.st7-menu[open] .st7-min::before{animation:none}#top .st7-caps p,.st7-msg,.st7-msg.on{transition:none}}
 @media print{.st7-js #top.st7{height:auto}.st7-pin{position:relative;height:60vh}}

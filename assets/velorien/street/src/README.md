@@ -10,6 +10,7 @@ Source for the 3D street scene on the homepage. The site itself only loads the b
 - `cam.js`: cameras (hero, phone, ending), shared by the 3D and the pictures
 
 `day.css` is the look of everything below the hero. It only applies to pages with `<body class="day">`.
+`menu.webp` and `menu-phone.webp` (behind the full-screen menu) are this same scene on day 0 with the stall, robot and signs hidden and the camera tilted up.
 There is one 3D canvas: `ui.js` moves it from the hero to the ending when the visitor gets there.
 
 Rebuild:
