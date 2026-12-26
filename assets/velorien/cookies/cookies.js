@@ -6,11 +6,11 @@
   var t = ar ? {
     name: 'ملفات تعريف الارتباط', title: 'هل تسمح بملفات تعريف الارتباط؟', text: 'تساعد Google Analytics على احتساب زيارتك، لنعرف أي الصفحات تفيد الزوار. لا تعمل إلا إذا وافقت.',
     no: 'لا، شكرًا', yes: 'موافق', more: 'التفاصيل', link: 'ملفات تعريف الارتباط',
-    info: 'يحتسب Google Analytics الزيارات والصفحات المفتوحة والنقر على واتساب، وتعالج Google هذه البيانات نيابةً عنا. تبقى ملفات تعريف الارتباط في متصفحك مدة تصل إلى سنتين، ولا نستخدمها للإعلانات. يمكنك تغيير اختيارك في أي وقت من أسفل الصفحة. للأسئلة:'
+    info: 'يحتسب Google Analytics الزيارات والصفحات المفتوحة والنقر على واتساب، وتعالج Google هذه البيانات نيابةً عنا. تبقى ملفات تعريف الارتباط في متصفحك مدة تصل إلى سنتين، ولا نستخدمها للإعلانات. يمكنك تغيير اختيارك في أي وقت من أسفل الصفحة.', priv: 'اقرأ صفحة الخصوصية', url: '/ar/privacy/'
   } : {
     name: 'Cookies', title: 'Would you like a cookie?', text: 'It lets Google Analytics count your visit, so we know which pages help people. It stays off unless you accept.',
     no: 'No thanks', yes: 'Accept', more: 'Details', link: 'Cookie choice',
-    info: 'Google Analytics counts visits, pages opened and WhatsApp taps, and Google handles that data for us. Its cookies stay in your browser for up to 2 years. We don’t use them for ads. You can change your choice any time at the bottom of the page. Questions:'
+    info: 'Google Analytics counts visits, pages opened and WhatsApp taps, and Google handles that data for us. Its cookies stay in your browser for up to 2 years. We don’t use them for ads. You can change your choice any time at the bottom of the page.', priv: 'Read our privacy page', url: '/privacy/'
   };
   var css = d.createElement('style');
   css.textContent = '@font-face{font-family:"Velorien Sign";src:url(' + base + 'title.woff2) format("woff2");font-display:swap}' +
@@ -49,7 +49,7 @@
     box.id = 'vl-ck'; box.dir = ar ? 'rtl' : 'ltr'; box.lang = ar ? 'ar' : 'en';
     box.setAttribute('role', 'region'); box.setAttribute('aria-label', t.name);
     box.innerHTML = '<div class="b"><h2>' + t.title + '</h2><p>' + t.text + '</p><div class="r"><button type="button">' + t.no + '</button><button type="button">' + t.yes + '</button></div>' +
-      '<details><summary>' + t.more + '</summary><p>' + t.info + ' <a href="mailto:hitin@velorienstudiocreative.com" dir="ltr">hitin@velorienstudiocreative.com</a></p></details></div>' +
+      '<details><summary>' + t.more + '</summary><p>' + t.info + ' <a href="' + t.url + '">' + t.priv + '</a></p></details></div>' +
       '<img src="' + base + 'velo-cookie.webp?v=1" width="400" height="446" alt="">';
     var b = box.querySelectorAll('.r button');
     b[0].addEventListener('click', function () { choose(false); });

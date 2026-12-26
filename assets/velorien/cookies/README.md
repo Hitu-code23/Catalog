@@ -8,3 +8,5 @@ Visitors in Europe are asked before Google Analytics starts. Everyone else never
 - On the homepage, Velo comes out of the screen after the visitor has answered.
 - To see the notice from anywhere: open any page with `?cookies=show` at the end of the address.
 - After a change to `cookies.js`, raise its `?v=` number in all pages.
+- The privacy pages are `/privacy/` and `/ar/privacy/`. If a service is added to or removed from the website, update them and the date at the top.
+- A visitor anywhere can say no from the privacy page, and Analytics then stays off for them too.
