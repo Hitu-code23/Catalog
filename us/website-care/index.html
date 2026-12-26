@@ -45,7 +45,7 @@
       var HBV_GA_ID = 'G-BXSJ1LCF3D';
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      window.hbvTrack = function (name, params) { try { if (HBV_GA_ID) gtag('event', name, params || {}); } catch (e) {} };
+      window.hbvTrack = function () {}; /* switched on in vlStart */
       /* Our own visits are not counted: open /?me=1 once in each browser we use. /?me=0 counts that browser again. */
       var vlMe = (function () {
         try {
@@ -54,12 +54,33 @@
           return localStorage.getItem('vl-me') === '1' ? { traffic_type: 'internal' } : {};
         } catch (e) { return {}; }
       })();
-      if (HBV_GA_ID) {
+      /* Cookies. Visitors in Europe are asked first, and Google Analytics is not loaded until they accept.
+         Europe = the clock setting of their device. See the notice from anywhere with ?cookies=show. More: /assets/velorien/cookies/README.md */
+      var vlCookies = (function () {
+        var eu = false, said = '', off = 'ga-disable-' + HBV_GA_ID, asked = /[?&]cookies=show(?:&|$)/.test(location.search);
+        try { eu = asked || /^(Europe|Arctic)\/|^Atlantic\/(Canary|Madeira|Azores|Faroe|Faeroe|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$|^America\/(Martinique|Guadeloupe|Cayenne)$|^Indian\/(Reunion|Mayotte)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+        try { var v = (localStorage.getItem('vl-cookies') || '').split(':'); if (!asked && Date.now() - v[1] < 15552e6) said = v[0]; } catch (e) {}
+        return { eu: eu, said: said, save: function (yes) {
+          try { localStorage.setItem('vl-cookies', (yes ? 'yes:' : 'no:') + Date.now()); } catch (e) {}
+          window[off] = !yes;
+          if (yes) { vlStart(true); return; }
+          window.hbvTrack = function () {};
+          document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^_ga/.test(n)) ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (x) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + x; }); });
+        } };
+      })();
+      window.vlAsk = !!HBV_GA_ID && vlCookies.eu && !vlCookies.said;
+      function vlStart(accepted) {
+        window.hbvTrack = function (name, params) { try { gtag('event', name, params || {}); } catch (e) {} };
+        if (vlStart.on) return; vlStart.on = true;
+        var c = { analytics_storage: accepted ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+        if (!accepted) c.region = ['AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']; /* everyone else is counted as before */
+        gtag('consent', 'default', c);
         var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(HBV_GA_ID); document.head.appendChild(s);
         gtag('js', new Date()); gtag('config', HBV_GA_ID, vlMe);
       }
+      if (HBV_GA_ID && (!vlCookies.eu || vlCookies.said === 'yes')) vlStart(vlCookies.said === 'yes');
+      if (HBV_GA_ID && vlCookies.eu) document.addEventListener('DOMContentLoaded', function () { var k = document.createElement('script'); k.src = '/assets/velorien/cookies/cookies.js?v=1'; document.body.appendChild(k); });
     </script>
-    <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="stylesheet" href="/assets/fonts/velorien-fonts.css?v=1">
     <link rel="stylesheet" href="/assets/velorien/fa4c167ee53605f1.css"><noscript><style>#vlIntro { display: none; } html.vl-intro-on { overflow: auto; } .vlc-launch, .vlc-teaser { display: none; }</style></noscript>
   <link rel="stylesheet" href="/assets/velorien/1d3039edd9e90805.css"><link rel="stylesheet" href="/assets/velorien/2fe94e649e946297.css"><link rel="stylesheet" href="/assets/velorien/cb6ae5edcaefa7fb.css"><link rel="stylesheet" href="/assets/velorien/4e835cc1c50dcf76.css"><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}.directory-grid{color:#fff}.kinetic-mark{display:none}</style></noscript><link rel="stylesheet" href="/assets/velorien/motion-gallery-v1.css"><link rel="stylesheet" href="/assets/velorien/signature-directory.css">  <link rel="stylesheet" href="/assets/velorien/v2-us.css">
