@@ -42,7 +42,15 @@
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       window.hbvTrack = function (name, params) { try { if (HBV_GA_ID) gtag('event', name, params || {}); } catch (e) {} };
-      if (HBV_GA_ID) { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(HBV_GA_ID); document.head.appendChild(s); gtag('js', new Date()); gtag('config', HBV_GA_ID); }
+      /* Our own visits are not counted: open /?me=1 once in each browser we use. /?me=0 counts that browser again. */
+      var vlMe = (function () {
+        try {
+          var q = /[?&]me=([01])(?:&|$)/.exec(location.search);
+          if (q) { if (q[1] === '1') localStorage.setItem('vl-me', '1'); else localStorage.removeItem('vl-me'); }
+          return localStorage.getItem('vl-me') === '1' ? { traffic_type: 'internal' } : {};
+        } catch (e) { return {}; }
+      })();
+      if (HBV_GA_ID) { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(HBV_GA_ID); document.head.appendChild(s); gtag('js', new Date()); gtag('config', HBV_GA_ID, vlMe); }
       document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me"]'); if (a && window.hbvTrack) hbvTrack('click_whatsapp', { link_text: (a.textContent || '').trim().slice(0, 40) }); });
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -60,9 +60,24 @@
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       window.hbvTrack = function (name, params) { try { if (HBV_GA_ID) gtag('event', name, params || {}); } catch (e) {} };
+      /* Our own visits are not counted: open /?me=1 once in each browser we use. /?me=0 counts that browser again. */
+      var vlMe = (function () {
+        try {
+          var q = /[?&]me=([01])(?:&|$)/.exec(location.search);
+          if (q) { if (q[1] === '1') localStorage.setItem('vl-me', '1'); else localStorage.removeItem('vl-me'); }
+          return localStorage.getItem('vl-me') === '1' ? { traffic_type: 'internal' } : {};
+        } catch (e) { return {}; }
+      })();
+      /* a short note after opening /?me=1 or /?me=0 */
+      if (/[?&]me=[01](?:&|$)/.test(location.search)) document.addEventListener('DOMContentLoaded', function () {
+        var n = document.createElement('div'); n.setAttribute('role', 'status');
+        n.textContent = vlMe.traffic_type ? 'Done. Your visits in this browser are no longer counted.' : 'Your visits in this browser are counted again.';
+        n.style.cssText = 'position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:2147483647;max-width:calc(100vw - 32px);width:max-content;box-sizing:border-box;padding:14px 20px;border-radius:14px;background:#fff;color:#1b1230;font:600 16px/1.4 Kanit,system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px rgba(20,8,50,.45)';
+        document.body.appendChild(n); setTimeout(function () { n.remove(); }, 9000);
+      });
       if (HBV_GA_ID) {
         var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(HBV_GA_ID); document.head.appendChild(s);
-        gtag('js', new Date()); gtag('config', HBV_GA_ID);
+        gtag('js', new Date()); gtag('config', HBV_GA_ID, vlMe);
       }
     </script>
     <link rel="preconnect" href="https://www.googletagmanager.com">
