@@ -72,6 +72,8 @@ import {camera,project,ss} from './cam.js';
   try{const url=new URL(dir+'scene.js'+(ver?'?'+ver:''),base).href,pre=document.createElement('link');pre.rel='modulepreload';pre.href=url;document.head.append(pre);
    // download during the opening intro, build after it, so the intro never stutters
    if(root.classList.contains('vl-intro-on'))await new Promise(r=>{const o=new MutationObserver(()=>{if(!root.classList.contains('vl-intro-on')){o.disconnect();setTimeout(r,150);}});o.observe(root,{attributes:true,attributeFilter:['class']});});
+   // the mascot (../velo/velo.js) makes his entrance first; he lets go once he has landed, or as soon as the visitor scrolls
+   if(window.__veloHold)await window.__veloHold;
    const[m]=await Promise.all([import(url),document.fonts?document.fonts.load('600 40px Kanit').catch(()=>{}):0]);const l=await m.start({canvas,phone,force:q.get('live'),onfail:toStills});if(!l)return;live=l;shown='';apply();sign(performance.now());live.frame(performance.now()+99,d,true);hero.classList.add('is-live');canvas.classList.add('on');settle();window.__st7=live;wake();}
   catch(e){console.warn('Street scene:',e);toStills();}}
  // ---- menu
